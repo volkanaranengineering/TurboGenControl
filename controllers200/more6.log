@@ -1,0 +1,26 @@
+ 
+To get started, type doc.
+For product information, visit www.mathworks.com.
+ 
+     3     3     2     3     3     3
+
+** TurboGenerator_Dyn example ready to execute **
+** See NASA/TM-2014-218410 for more information on model development **
+** TurboGenerator_Dyn example ready to execute **
+** See NASA/TM-2014-218410 for more information on model development **
+Running 6 trial 3 case 1 at 2026-12-19 21:34:09
+RMSE 0.13520 peak 0.58491 T4 1040.946 margin 24.772 stress 9.427
+Running 6 trial 3 case 2 at 2026-12-19 21:35:10
+RMSE 0.13269 peak 0.50108 T4 1041.077 margin 24.761 stress 9.418
+Running 6 trial 3 case 3 at 2026-12-19 21:35:58
+RMSE 0.17683 peak 1.04901 T4 1041.064 margin 24.763 stress 9.420
+Running 6 trial 3 case 4 at 2026-12-19 21:36:44
+Warning in TG200_Refined/IterativeSolver and InnerLoopPlant/InnerLoopPlant/Engine/Compressor, Error calculating WcMap. Vector definitions may need to be expanded.
+Warning in TG200_Refined/IterativeSolver and InnerLoopPlant/InnerLoopPlant/Engine/Compressor, Error calculating PRMap. Vector definitions may need to be expanded.
+Warning in TG200_Refined/IterativeSolver and InnerLoopPlant/InnerLoopPlant/Engine/Compressor, Error calculating EffMap. Vector definitions may need to be expanded.
+Jacobian can not be inverted.
+Warning in TG200_Refined/IterativeSolver and InnerLoopPlant/InnerLoopPlant/Engine/Nozzle, Backflow warning PtIn <= Pamb
+Warning in TG200_Refined/IterativeSolver and InnerLoopPlant/InnerLoopPlant/Engine/Turbine, Error calculating WcMap. Vector definitions may need to be expanded.
+Warning in TG200_Refined/IterativeSolver and InnerLoopPlant/InnerLoopPlant/Engine/Turbine, Error calculating EffMap. Vector definitions may need to be expanded.
+Error using six_run (line 53)
+Assertion failed.

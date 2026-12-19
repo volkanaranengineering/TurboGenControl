@@ -1,0 +1,17 @@
+*.mex*
+*.autosave
+*.asv
+*.slxc
+slprj/
+cache*/
+__pycache__/
+smoke/
+tools/*.log
+!tools/data_check.log
+TG200/install_map.m
+TG200/fixed_batch.m
+TG200/matched_batch.m
+TG200/run_duty.m
+TG200/steady_project.m
+TG200/verify_envelope.m
+TG200/check_duty.m

@@ -1,0 +1,14 @@
+ 
+To get started, type doc.
+For product information, visit www.mathworks.com.
+ 
+** TurboGenerator_Dyn example ready to execute **
+** See NASA/TM-2014-218410 for more information on model development **
+** TurboGenerator_Dyn example ready to execute **
+** See NASA/TM-2014-218410 for more information on model development **
+Mode 1
+RMSE 252.43928 peak 1433.49156 T4 1343.817 margin 15.495 stress 2.859
+Surge / thermal samples 267 282, rpm extrema 42966.606 45180.873, final error -0.172
+     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0
+
+Rebuild replay passed
