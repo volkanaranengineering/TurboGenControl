@@ -23,3 +23,17 @@ for f in root.rglob('*.md'):
 pdf=PdfReader(root/'thesis/TurboGenControl.pdf')
 assert len(pdf.pages)==29 and all(len(p.extract_text())>150 for p in pdf.pages)
 print('Nine paired margin series, local Markdown links and 29 PDF pages verified.')
+tr_pdf=PdfReader(root/'thesis/TurboGenControl-TR.pdf')
+assert len(tr_pdf.pages)==29 and all(len(p.extract_text())>150 for p in tr_pdf.pages)
+en=(root/'thesis/study.txt').read_text(encoding='utf-8-sig').splitlines()
+tr=(root/'thesis/study.tr.txt').read_text(encoding='utf-8-sig').splitlines()
+assert len(en)==len(tr)
+for a,b in zip(en,tr):
+    if a.startswith('https:'):assert a==b
+    if a.startswith(('|','>')):
+        assert b.startswith(a[0])
+        def values(s):
+            return re.findall(r'\d+',s)
+        if 'I_dot_free > 0' in a:assert sorted(values(a))==sorted(values(b))
+        else:assert ''.join(values(a))==''.join(values(b)),(a,b)
+print('Turkish PDF, reference URLs and numeric sequences in tables and equations verified.')

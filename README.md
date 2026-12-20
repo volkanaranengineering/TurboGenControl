@@ -1,109 +1,147 @@
-# TG200 fuel-to-speed control
+# TG200’de yakıt debisiyle mil hızı kontrolü
 
-Tracking and protection in a 200 kW turbogenerator
+200 kW’lık bir türbojeneratörde referans izleme ve işletme sınırlarının korunması
 
-[Thesis PDF](thesis/TurboGenControl.pdf) · [Full text](thesis/THESIS.md) · [Reproduction guide](REPRODUCE.md) · [Second review](reviews/round-2.md) · [Corrections](reviews/resolution.md)
+[Tez (PDF)](thesis/TurboGenControl-TR.pdf) · [Tam metin](thesis/TEZ.md) · [Terim tercihleri](thesis/TERIMLER.md) · [English](README.en.md)
 
-Which fuel controller tracks a changing shaft-speed command most closely, and what changes when thermal and compressor limits restrict fuel? This study compares six laws on one 40 s climb segment and three of them on a separate 15 s acceleration. A 30-minute synthetic mission supplies the climb commands and the baseline operating context.
+Değişen mil hızı referansını hangi kontrolör en küçük hatayla izler? Yanma odası çıkış sıcaklığı ve kompresörün pompaj marjı yakıt debisini sınırladığında bu sıralama nasıl değişir? Bu çalışmada altı kontrolör 40 saniyelik bir tırmanış kesitinde karşılaştırılmış, bunlardan üçü ayrıca 15 saniyelik bir ivmelenme deneyinde incelenmiştir. Tırmanış komutları ile başlangıç modeli için karşılaştırma verileri, 30 dakikalık sentetik bir görev profilinden alınmıştır.
 
-Scheduled linear model predictive control (MPC) recorded the lowest nominal climb RMSE at 0.1299 rpm. Quadratic feedforward with PI and a disturbance observer (DOB) minimized the worst full-window RMSE across eight variations at 2.252 rpm. Scheduled H∞ minimized the largest absolute excursion at 31.03 rpm. For five designs that excursion occurred within 0.12 s of applying a heating-value mismatch at initialization.
+Nominal tırmanışta kök ortalama kare hatanın (RMSE) en düşük değeri 0,1299 dev/dak’tır. Bu değer, yerel modeli mil hızına göre güncellenen doğrusal model öngörülü kontrol (MPC) ile elde edilmiştir. Sekiz deneyin her birinde tüm kayıt süresi için RMSE hesaplanmıştır. En kötü durum RMSE’sini 2,252 dev/dak ile ikinci dereceden ileri besleme, oransal-integral (PI) kontrol ve bozucu giriş gözlemcisini (DOB) bir araya getiren yapı en aza indirmiştir. Sekiz deneyde gözlenen en büyük mutlak hız hatası, kazançları mil hızına göre ayarlanan H∞ kontrolöründe en düşüktür (31,03 dev/dak). Altı tasarımın beşinde en büyük sapma, yakıtın alt ısıl değerindeki değişimin uygulandığı ilk 0,12 saniye içinde görülmüştür.
 
-During aggressive acceleration, all three tested controllers limited fuel first for compressor margin and then for burner exit temperature. All stayed above the assumed 15% nominal margin floor and below 1,350 K. The alternate compressor curve placed every design below the floor for more than 5.5 s. The simulations demonstrate selector operation. Physical surge protection remains unverified.
+Hızlı ivmelenme sırasında her üç kontrolörde de yakıt debisini önce pompaj marjı, ardından yanma odası çıkış sıcaklığı sınırlamıştır. Nominal eğriye göre hesaplanan marj, varsayılan %15 alt sınırının üzerinde kalmış, sıcaklık 1.350 K’yi aşmamıştır. Alternatif kompresör eğrisine göre ise her üç tasarımda da marj 5,5 saniyeden uzun süre sınırın altında kalmıştır. Benzetimler yakıt seçicinin çalıştığını göstermektedir. Gerçek kompresörün pompaja karşı korunduğu henüz deneysel olarak doğrulanmamıştır.
 
-![TG200 recovery](figures/recovery.png)
+![Hızlı ivmelenme sırasında mil hızı ve izleme hatası](figures/tr/recovery.png)
 
-The same fuel ceilings produce similar initial speed deficits but different recovery trajectories. The red speed line marks the 45,000 rpm command. Time is local to the stress test.
+Aynı yakıt debisi sınırları altında başlangıçtaki hız açıkları birbirine yakınken toparlanma davranışları farklıdır. Kırmızı çizgi 45.000 dev/dak’lık hız referansını gösterir. Zamanın başlangıcı zorlama deneyinin başlangıcıdır.
 
-## 7   Nominal climb results
+## 7   Nominal tırmanış sonuçları
 
-Each architecture contributed three settings. Selection minimizes RMSE among settings passing the nominal checks. The six selected runs are included in the 18 tuning trials. They also appear in the 54-row comparison. These counts must not be added as independent observations.
+Her kontrolör için üç ayar denenmiştir. Nominal sınırları sağlayan ayarlar arasından RMSE’si en düşük olan seçilmiştir. Seçilen altı benzetim hem 18 ayar denemesinin hem de 54 satırlık karşılaştırmanın içinde yer alır. Bu nedenle iki sayı toplanarak bağımsız deney sayısı elde edilemez.
 
-|Controller|Trial 1|Trial 2|Trial 3|Selected
+|Kontrolör|1. ayar|2. ayar|3. ayar|Seçilen
 |---|---|---|---|---
-|Scheduled MPC|0.14972|0.13542|0.12991|3
-|Adaptive quadratic|0.14904|0.13479|0.13228|3
-|Quadratic PI + DOB|0.15673|0.14184|0.16701|2
-|Scheduled H∞|0.25356|0.16744|0.14797|3
-|Inverse + ESO|0.18422|0.14791|0.14025|3
-|Governed PI|0.15519|0.13725|0.13334|3
+|Hıza bağlı MPC|0,14972|0,13542|0,12991|3
+|Uyarlamalı|0,14904|0,13479|0,13228|3
+|İleri besleme + PI + DOB|0,15673|0,14184|0,16701|2
+|Hıza bağlı H∞|0,25356|0,16744|0,14797|3
+|Tersleme + ESO|0,18422|0,14791|0,14025|3
+|Referans düzenleyicili PI|0,15519|0,13725|0,13334|3
 
-*Table 1. Climb RMSE in rpm. Five settings lie on an edge of the search grid, so further improvement outside the tested grid remains possible.*
+*Çizelge 1. Tırmanışta RMSE (dev/dak). Altı kontrolörün beşinde seçilen değer, taranan aralığın uç noktasındadır. Bu aralığın dışında daha iyi bir ayar bulunabilir.*
 
-|Controller|RMSE|Peak|Bias|Min SM %|Max T4 K
+|Kontrolör|RMSE|Tepe|Ortalama hata|En düşük SM (%)|En yüksek T4 (K)
 |---|---|---|---|---|---
-|Scheduled MPC|0.1299|0.3131|+0.1247|24.774|1041.01
-|Adaptive quadratic|0.1323|0.5443|+0.1250|24.764|1041.01
-|Quadratic PI + DOB|0.1418|0.8102|+0.1261|24.767|1041.01
-|Scheduled H∞|0.1480|0.3865|+0.0907|24.782|1041.01
-|Inverse + ESO|0.1403|0.7174|+0.1247|24.768|1041.01
-|Governed PI|0.1333|0.5398|+0.1267|24.766|1041.01
+|Hıza bağlı MPC|0,1299|0,3131|+0,1247|24,774|1041,01
+|Uyarlamalı|0,1323|0,5443|+0,1250|24,764|1041,01
+|İleri besleme + PI + DOB|0,1418|0,8102|+0,1261|24,767|1041,01
+|Hıza bağlı H∞|0,1480|0,3865|+0,0907|24,782|1041,01
+|Tersleme + ESO|0,1403|0,7174|+0,1247|24,768|1041,01
+|Referans düzenleyicili PI|0,1333|0,5398|+0,1267|24,766|1041,01
 
-*Table 2. Winners on mission seconds 218–258. The first three metrics use shaft rpm. SM uses the nominal modeled peak line.*
+*Çizelge 2. Görevin 218–258. saniyelerinde seçilen ayarların başarımı. İlk üç ölçüt dev/dak cinsindendir. Tepe, en büyük mutlak hız hatasıdır. SM nominal tepe eğrisinden hesaplanmıştır.*
 
-The MPC advantage over adaptive quadratic is 0.00237 rpm in RMSE but 0.231 rpm in peak magnitude. H∞ illustrates why a small peak need not minimize integrated error. It ranks second on peak and sixth on RMSE. Similar fuel use of about 0.97145 kg and nearly identical T4 indicate that all six serve essentially the same load.
+MPC ile uyarlamalı kontrolör arasındaki RMSE farkı MPC lehine 0,00237 dev/dak iken tepe hataları arasındaki fark 0,231 dev/dak’tır. H∞ kontrolörü tepe hatasında ikinci, RMSE’de altıncı sıradadır. Dolayısıyla tepe hatasını küçültmek, tüm çevrim boyunca hatayı aynı ölçüde azaltmayabilir. Altı kontrolörün yaklaşık 0,97145 kg yakıt tüketmesi ve T4 değerlerinin neredeyse aynı olması, benzer yük koşullarında çalıştıklarını gösterir.
 
-The nominal margin screen has ample clearance for this segment. The alternate curve instead yields minima near 9.4%. The climb cannot validate physical surge protection.
+Tırmanışta nominal pompaj marjı alt sınıra göre geniş bir pay bırakır. Alternatif eğride ise en düşük marjlar yaklaşık %9,4’tür. Bu kesit gerçek kompresörün pompaja karşı korunduğunu doğrulamaya yeterli değildir.
 
-## 8.2   Where the ranking changes
+## 8   Gürbüzlük deneyleri
 
-![8.2   Where the ranking changes](controllers200/six_comparison.png)
+Seçilen her kontrolörle tırmanış benzetimi sekiz kez tekrarlanmıştır. Her deneyde başlangıç anından itibaren tek bir etken değiştirilmiş, diğer koşullar korunmuştur. Yakıtın, gaz yolunun ve elektrik sisteminin başlangıç değerleri nominal denge noktasından alınmıştır. Yakıtın alt ısıl değerindeki değişim, aynı debide yanma odasına giren enerjiyi hemen değiştirir. Bu deney, farklı bir yakıtla dengeye ulaşmış bir sistemin davranışından çok, ani bir model uyumsuzluğunun etkisini gösterir.
 
-*Figure 4. Columnwise shading compares controllers within one scenario. The displayed green minimum is specific to that column. LHV denotes lower heating value.*
+|Deney|Uygulanan değişiklik|Sabit tutulan
+|---|---|---
+|1 ve 2|Toplam eylemsizlik momenti ×0,8 veya ×1,2|Kontrolör modelleri
+|3|Valf zaman sabiti 30 ms’den 60 ms’ye|Öngörüdeki zaman sabiti
+|4 ve 5|Alt ısıl değer ×0,95 veya ×1,05|Başlangıç debisi
+|6|Geri beslemede 2 dev/dak etkin değerli gürültü|Hesapta gerçek mil hızı
+|7 ve 8|Yük kestirimi ×0,95 veya ×1,05|Elektriksel güç talebi
 
-PI + DOB yields the smallest mean and worst full-window RMSE. H∞ has the smallest worst peak and the smallest peak with noise. MPC is strongest on the tested inertia variations and the noise RMSE. The best design therefore depends on how long deviations matter and how much weight is placed on a single extreme.
+Gürültü deneyinde her kontrolöre, rastgele sayı üretecinin başlangıç değeri 200 seçilerek oluşturulan aynı Gauss dizisi uygulanmıştır. Dizinin örnek ortalaması çıkarılmış ve etkin değeri 2 dev/dak’a ayarlanmıştır. 400 Hz’lik örnekler arasında doğrusal ara değerleme yapılarak gürültü hız algılayıcısının çıkışına eklenmiştir. Tek bir gürültü gerçekleşimi ve bant genişliği incelendiğinden anakütle varyansı kestirilmemiştir.
 
-Five controllers see their worst peak 0.078–0.118 s after the low-LHV start. For that scenario MPC drops from 2.458 rpm full-window RMSE to 0.167 after two seconds. PI + DOB drops from 2.252 to 0.145. Over all eight late windows, MPC has the smallest worst RMSE. Changing the scoring window changes the question.
+### 8.1   Sonuçların birleştirilmesi
 
-All 54 rows satisfy the nominal 15% and 1,350 K criteria. The minimum nominal margin is 21.40% and maximum T4 is 1,101.83 K. On the alternate line 53 rows fall below 15% throughout, and one falls below for 14,764 of 16,001 samples. No common cap contact was logged on the climb.
+m kontrolörü ve j deneyi için R_mj, kayıt boyunca hesaplanan RMSE’yi, P_mj ise en büyük mutlak hatayı göstersin. Sekiz deneye eşit ağırlık verilerek betimsel bir ortalama hesaplanır. Deney koşullarının gerçekleşme olasılıkları hakkında varsayım yapılmaz.
 
-## 11.3   Stress scores
+~~~text
+Ortalama(m) = Σ R_mj / 8         En kötü(m) = maxⱼ R_mj
+Tepe(m) = maxⱼ P_mj                Geç(m) = maxⱼ RMSE_mj[220, 258]
+~~~
 
-|Controller|RMSE|Peak deficit|Positive peak|Final error
+|Kontrolör|Ortalama|En kötü|Tepe|Geç
 |---|---|---|---|---
-|MPC|252.44|1433.49|180.87|−0.172
-|PI + DOB|253.76|1438.09|180.53|+0.002
-|H∞|253.02|1436.95|65.46|−6.330
+|Hıza bağlı MPC|1,040|2,458|34,98|0,548
+|Uyarlamalı|5,609|37,816|64,84|38,798
+|İleri besleme + PI + DOB|0,942|2,252|35,29|1,079
+|Hıza bağlı H∞|1,597|3,566|31,03|0,914
+|Tersleme + ESO|0,985|2,284|36,54|1,103
+|Referans düzenleyicili PI|1,051|3,006|39,92|0,853
 
-*Table 4. All entries in rpm. Positive peak measures the largest actual speed above its instantaneous reference. The deficit is shown as a magnitude.*
+*Çizelge 3. Tüm değerler dev/dak cinsindendir. Ortalama, sekiz RMSE’nin aritmetik ortalamasıdır. En kötü ve Tepe sütunları sırasıyla RMSE ve mutlak hatanın sekiz deneydeki en büyük değerlerini verir. Geç sütunu, ilk iki saniye dışarıda bırakıldığında elde edilen en yüksek RMSE’dir. Başlangıç uyumsuzluğunun etkisi bu aralığa da taşabilir.*
 
-|Controller|SM min %|T4 max K|Surge s|Thermal s|Alt. low s
+## 8.2   Başarım sıralamasını değiştiren koşullar
+
+![8.2   Başarım sıralamasını değiştiren koşullar](figures/tr/six_comparison.png)
+
+*Şekil 4. Renkler her sütunda ayrı ayrı belirlenmiştir. Koyu yeşil, ilgili koşulda en düşük hatayı gösterir. AİD, yakıtın alt ısıl değeridir (LHV).*
+
+PI + DOB, kayıt süresinin tamamında hem ortalama hem de en kötü durum RMSE’si bakımından en iyi sonucu vermiştir. H∞, sekiz deneydeki en büyük mutlak hatayı ve gürültü deneyindeki tepe hatasını en düşük düzeyde tutmuştur. Eylemsizlik momenti değiştiğinde ve ölçüme gürültü eklendiğinde en düşük RMSE’yi MPC sağlamıştır. Kontrolör seçimi, sapmanın ne kadar sürdüğüne ve tek bir büyük sapmaya ne ölçüde önem verildiğine bağlıdır.
+
+Altı kontrolörün beşinde en büyük mutlak hata, alt ısıl değerin düşürüldüğü deneyin başlangıcından 0,078–0,118 s sonra oluşmuştur. Bu deneyde ilk iki saniye değerlendirme dışı bırakıldığında MPC’nin RMSE’si 2,458’den 0,167 dev/dak’a, PI + DOB’ninki ise 2,252’den 0,145 dev/dak’a düşmüştür. Sekiz deneyin 220–258 s aralığı için en kötü durum RMSE’sini en aza indiren kontrolör MPC’dir. Dolayısıyla başlangıç geçişi ile yük değişimlerini ayrı değerlendirmek gerekir.
+
+Toplam 54 benzetimin tamamı nominal %15 marj ve 1.350 K sıcaklık ölçütlerini sağlamıştır. En düşük nominal marj %21,40, en yüksek T4 ise 1.101,83 K’dir. Alternatif eğriye göre 53 benzetimde marj kayıt boyunca, kalan benzetimde ise 16.001 örneğin 14.764’ünde %15’in altındadır. Tırmanışta gerçek yakıt debisinin ortak üst sınıra ulaştığı bir örnek kaydedilmemiştir.
+
+## 11.3   Zorlama deneyi sonuçları
+
+|Kontrolör|RMSE|En büyük hız açığı|Pozitif tepe|Son hata
+|---|---|---|---|---
+|MPC|252,44|1433,49|180,87|−0,172
+|PI + DOB|253,76|1438,09|180,53|+0,002
+|H∞|253,02|1436,95|65,46|−6,330
+
+*Çizelge 4. Değerler dev/dak cinsindendir. Pozitif tepe, gerçek hızın anlık referansı en fazla ne kadar aştığını gösterir. Hız açığı mutlak değer olarak verilmiştir.*
+
+|Kontrolör|En düşük SM (%)|En yüksek T4 (K)|Pompaj (s)|Sıcaklık (s)|Alt. eğri (s)
 |---|---|---|---|---|---
-|MPC|15.495|1343.82|0.6675|0.7050|5.6375
-|PI + DOB|15.493|1343.82|0.6575|0.5450|5.6475
-|H∞|15.494|1343.82|0.6600|0.5000|5.5050
+|MPC|15,495|1343,82|0,6675|0,7050|5,6375
+|PI + DOB|15,493|1343,82|0,6575|0,5450|5,6475
+|H∞|15,494|1343,82|0,6600|0,5000|5,5050
 
-*Table 5. Surge and thermal columns count selector activity. The last column counts time below the floor under alternate scoring. Each final run has zero nominal margin and temperature violations.*
+*Çizelge 5. Pompaj ve sıcaklık sütunları ilgili sınırlayıcının etkin kaldığı süreyi gösterir. Son sütun, alternatif eğriye göre marjın %15’in altında kaldığı süredir. Son deneylerde üç kontrolör de nominal pompaj marjı ve sıcaklık sınırlarını sağlamıştır.*
 
-MPC has the smallest RMSE and absolute peak. The spread between the largest and smallest RMSE is only 1.32 rpm, about 0.52% of MPC's score. H∞ reduces the positive peak by about 64% relative to MPC, at the cost of a larger terminal deviation. The three maximum deficits are all about 3.2% of the 45,000 rpm command.
+En düşük RMSE ve en küçük mutlak tepe hatası MPC ile elde edilmiştir. En büyük ve en küçük RMSE arasındaki fark yalnızca 1,32 dev/dak olup MPC’nin RMSE’sinin yaklaşık %0,52’sidir. H∞, MPC’ye göre pozitif tepeyi yaklaşık %64 azaltmış, ancak deney sonunda daha büyük bir hız hatası bırakmıştır. Her üç kontrolörde en büyük hız açığı, 45.000 dev/dak’lık referansın yaklaşık %3,2’sidir.
 
-The numerical result answers two different design questions. A tight speed-error objective favors MPC on the tested acceleration. An objective that penalizes positive overspeed more heavily could favor H∞. A terminal-error requirement would reward PI + DOB. No single scalar score captures all three priorities.
+Tasarım tercihi öncelikli başarım ölçütüne bağlıdır. Bu ivmelenme deneyinde izleme hatasının küçültülmesi öncelikliyse MPC, referans hızının aşılması daha ağır cezalandırılıyorsa H∞ öne çıkar. Deney sonundaki hatanın küçük olması isteniyorsa PI + DOB avantajlıdır. Tek bir sayısal ölçüt bu üç önceliği birlikte yansıtmaz.
 
-### 11.4   Matched scope
+### 11.4   Karşılaştırmanın kapsamı
 
-Only these three controllers ran the aggressive cycle. The valve and sensor dynamics were shared, but the local fits, limits and integration rule differ from the climb. Comparing an absolute RMSE between the two waveforms would confound changes in demand, available power, pressure altitude and controller calibration.
+Zorlama deneyinde yalnızca bu üç kontrolör incelenmiştir. Valf ve algılayıcı dinamikleri ortak tutulmuş, ancak yerel modeller, sınırlar ve integrasyon kuralı tırmanıştakinden farklı seçilmiştir. İki çevrimin RMSE değerlerini doğrudan karşılaştırmak, yük talebi, kullanılabilir güç, basınç irtifası ve kontrolör kalibrasyonundaki değişimlerin etkilerini birbirine karıştırır.
 
-## 12   Conclusions and next experiments
+## 12   Sonuçlar ve gelecek çalışmalar
 
-### 12.1   Controller choice
+### 12.1   Kontrolör seçimi
 
-For a next simulated prototype, retain scheduled MPC as the nominal tracking reference and PI + DOB as the full-window robustness reference. H∞ has the smallest worst absolute peak across the eight climb variations and the smallest positive peak on the rapid ramp. MPC has the smallest absolute peak on that ramp. The evidence supports this shortlist under the tested conditions. It does not justify a flight-control release.
+Bir sonraki benzetim çalışmasında nominal izleme başarımı için hıza bağlı MPC’nin, tüm kayıt süresindeki gürbüzlük için PI + DOB’nin karşılaştırma ölçütü olarak kullanılması önerilir. H∞, sekiz tırmanış deneyindeki en büyük mutlak hatayı ve hızlı rampadaki pozitif tepeyi en düşük düzeyde tutmuştur. Hızlı rampada en küçük mutlak tepe hatası ise MPC’ye aittir. Bu bulgular, incelenen koşullar için üç tasarımın ileri incelemeye alınmasını destekler. Uçuşta kullanıma onay vermek için yeterli değildir.
 
-On the climb, a long dwell gives bias a large weight. On the rapid ramp, the large initial speed deficit coincides with common fuel limiting. These tests do not isolate the ceiling from valve or sensor dynamics. These mechanisms explain why a low nominal RMSE alone poorly predicts large-disturbance performance. The adaptive comparison also shows that selection against nominal RMSE can favor a tuning that tolerates little additional delay.
+Tırmanışta sabit yükte uzun süre kalınması, ortalama hatanın RMSE üzerindeki etkisini artırır. Hızlı rampada ise başlangıçtaki büyük hız açığı, ortak yakıt sınırlayıcısının devrede olduğu zaman aralığına rastlar. Bu deneylerde yakıt sınırının etkisi valf ve algılayıcı dinamiklerinin etkilerinden ayrıştırılmamıştır. Dolayısıyla nominal RMSE’nin küçük olması, büyük bozucular altında da hatanın küçük kalacağını göstermez. Uyarlamalı kontrolör örneğinde nominal RMSE’ye göre seçilen ayarın ek gecikmeye karşı duyarlı olduğu görülmüştür.
 
-### 12.2   What could change this decision
+### 12.2   Tasarım kararını etkileyebilecek deneyler
 
-First obtain measured compressor speed lines, with uncertainty in corrected flow and pressure ratio. Recompute both the allowable fuel and margin from those lines, then repeat the transient simulations. A post hoc change to the margin score alone leaves the fuel commands unchanged and cannot quantify the trajectory under a different compressor.
+Öncelikle kompresörün sabit düzeltilmiş hız eğrileri ölçülmeli, düzeltilmiş debi ve basınç oranındaki belirsizlikler belirlenmelidir. İzin verilen yakıt debisi ile pompaj marjı bu eğrilerden yeniden hesaplanarak geçici rejim benzetimleri yinelenmelidir. Yalnızca benzetim sonrasındaki marj hesabını değiştirmek yakıt komutlarını etkilemez. Bu nedenle farklı bir kompresörün izleyeceği yörüngeyi belirlemeye yetmez.
 
-Separate sudden heating-value mismatch from operation on a different fuel. For the latter, re-trim each initial state and repeat the same demand changes. Use a separate waveform for validation, several noise seeds and a joint sweep of inertia, heating value, sensor delay and valve lag. Record all internal controller requests, governor fractions and saturation states on every run.
+Alt ısıl değerin ani değişimi ile farklı bir yakıt kullanılarak dengeye ulaşılmış durum ayrı ayrı incelenmelidir. İkinci durumda başlangıçtaki denge noktaları yeniden hesaplanmalı ve aynı yük değişimleri uygulanmalıdır. Doğrulama için ayrı bir giriş profili ve farklı gürültü gerçekleşimleri kullanılmalıdır. Eylemsizlik momenti, alt ısıl değer, algılayıcı gecikmesi ve valf zaman sabiti birlikte değiştirilmelidir. Her deneyde kontrolörlerin iç komutları, referans düzenleyicinin ölçek katsayıları ve doyma durumları kaydedilmelidir.
 
-Finally, compare time-step convergence, discrete implementation delay and execution time on the intended processor. Include load shedding, thermal management and bus constraints in a system-level objective before optimizing allowable reference slew. Validate actuator dynamics and gas-path measurements before relying on the modeled guards.
+Ayrıca zaman adımı küçültüldüğünde çözümün yakınsaması, ayrık zamanlı gerçeklemenin gecikmesi ve hedef işlemcideki yürütme süresi incelenmelidir. Referansın izin verilen değişim hızı belirlenmeden önce yük atma, ısıl yönetim ve bara kısıtları sistem düzeyindeki amaç fonksiyonuna katılmalıdır. Modelle hesaplanan sınırlar kullanılmadan önce eyleyici dinamikleri ve gaz yolu ölçümleri doğrulanmalıdır.
 
-### 12.3   Limit of this review
+### 12.3   İncelemenin sınırları
 
-The review checks arithmetic, definitions, source alignment and experiment provenance. It does not replace hardware data, independent certification or peer review. The publication audit recomputes selected metrics. One rebuilt MPC stress replay matched all 17 archived columns. The audit did not repeat the full campaign. The archived time histories are the primary numerical evidence.
+İncelemede hesaplar, tanımlar, kaynak koduyla tutarlılık ve deney kayıtlarının kökeni denetlenmiştir. Bu inceleme donanım deneylerinin, bağımsız sertifikasyonun veya akademik hakem değerlendirmesinin yerini tutmaz. Yayın öncesi denetimde seçili ölçütler yeniden hesaplanmıştır. Yeniden derlenen modelle yinelenen bir MPC zorlama deneyinde 17 veri sütununun tamamı arşivle aynı sonucu vermiştir. Deneylerin tümü yeniden yürütülmemiştir.
 
-## Data and code
+## Veriler ve kaynak kodu
 
-[Mission](mission30/) · [Plant and component source](TG200/) · [Controller code and traces](controllers200/) · [All 54 comparisons](controllers200/six_cases.csv) · [Stress scores](controllers200/stress_results.csv) · [References](thesis/TurboGenControl.pdf#page=28)
+[Görev profili](mission30/) · [Sistem modeli](TG200/) · [Kontrolörler ve benzetim kayıtları](controllers200/) · [54 deneyin sonuçları](controllers200/six_cases.csv) · [Zorlama deneyi](controllers200/stress_results.csv)
 
-This page is generated from the thesis source by tools/publish.py.
+## Deneylerin yinelenmesi ve inceleme kayıtları
+
+[Yineleme kılavuzu](REPRODUCE.md) · [İkinci teknik inceleme](reviews/round-2.md) · [Düzeltmeler](reviews/resolution.md) · [İngilizce tez](thesis/TurboGenControl.pdf)
+
+Bu sayfa Türkçe tez kaynağından üretilmiştir. Türkçe şekiller için `python tools/plots_tr.py`, tez ve bu sayfa için `python tools/publish.py --tr` komutlarını depo kök dizininde çalıştırın. Kod, veri sütunları ve önceki inceleme kayıtları özgün dilindedir.
