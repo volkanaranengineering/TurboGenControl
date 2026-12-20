@@ -74,7 +74,7 @@ python tools/plots_tr.py
 python tools/publish.py --tr
 ~~~
 
-The first two scripts check exported summaries against selected traces. The English publishing command reads [study.txt](thesis/study.txt) and generates the [PDF](thesis/TurboGenControl.pdf), [full Markdown thesis](thesis/THESIS.md) and [English README](README.en.md). The final two commands use the same simulation data and [Turkish source](thesis/study.tr.txt) to generate localized figures, the [Turkish PDF](thesis/TurboGenControl-TR.pdf), [full text](thesis/TEZ.md) and [primary README](README.md). Regenerating figures on other platforms may change fonts and antialiasing. Keep the archived pilot files available to audit the original design.
+The first two scripts check exported summaries against selected traces. The English publishing command reads [study.txt](thesis/study.txt) and generates the [PDF](thesis/TurboGenControl.pdf), [full Markdown thesis](thesis/THESIS.md) and [English README](README.en.md). The final two commands use the same simulation data and [Turkish source](thesis/study.tr.txt) to generate localized figures, the [Turkish PDF](thesis/TurboGenControl-TR.pdf) and [full text](thesis/TEZ.md). The [Turkish repository overview](README.md) is maintained separately because it also covers the later MPC corrections, verification trials and safety analyses. Regenerating figures on other platforms may change fonts and antialiasing. Keep the archived pilot files available to audit the original design.
 
 ## Provenance
 
