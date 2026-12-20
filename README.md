@@ -1,6 +1,6 @@
 # TG200 türbojeneratöründe yakıt debisiyle mil hızı kontrolü
 
-[**Türkçe tez (PDF)**](thesis/TurboGenControl-TR.pdf) · [Tezin tam metni](thesis/TEZ.md) · [Terimler](thesis/TERIMLER.md) · [Gereksinimler ve doğrulama](assurance/README.md) · [English](README.en.md)
+[**İzlenebilirlik raporu (PDF)**](assurance/TG200-Izlenebilirlik.pdf) · [Gereksinimlerden Simulink bloklarına](assurance/IZLENEBILIRLIK.md) · [Türkçe tez (PDF)](thesis/TurboGenControl-TR.pdf) · [Tezin tam metni](thesis/TEZ.md) · [Terimler](thesis/TERIMLER.md) · [Gereksinimler ve doğrulama](assurance/README.md) · [English](README.en.md)
 
 200 kW gücündeki TG200’de elektrik yükü değişirken mil hızının referansı ne kadar yakından izleyebildiği ve yakıt debisi sınırlandığında hızın nasıl toparlandığı incelendi. Çalışma, altı kontrolörün karşılaştırılmasıyla başladı. Ardından model öngörülü kontrolörün (MPC) gereksinimleri tanımlandı, hata durumları incelendi ve yazılım düzeltmeleri aynı deneylerle yeniden sınandı.
 

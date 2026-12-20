@@ -12,6 +12,8 @@ Climb RMSE was 0.130 rpm. The largest variation RMSE was 2.458 rpm at 95% heatin
 
 ## Report register
 
+[Turkish requirements-to-model report](IZLENEBILIRLIK.md) · [Annotated Simulink views (PDF)](TG200-Izlenebilirlik.pdf) · [Block paths, source lines and evidence](model_trace.csv)
+
 Level | Requirements with results | Test definitions | Supporting evidence
 ---|---|---|---
 Control system | [15 system requirements](system.md) | [TS procedures](system-tests.md) | [Closed-loop metrics](model.csv)
