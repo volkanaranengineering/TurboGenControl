@@ -20,7 +20,7 @@ for r in trace:
         assert all(x.startswith('HLR-') and x in ids for x in r['Parents'].split())
     if r['ID'].startswith('SYS'):
         assert any(r['ID'] in s['Parents'].split() for s in trace)
-for r in rows('components.csv'):
+for r in rows('components.csv')+rows('frames.csv'):
     assert r['test'] in {x['Test'] for x in trace}
     if r['passed']=='0':
         assert next(x for x in trace if x['Test']==r['test'])['Model result']=='FAIL'
@@ -36,4 +36,10 @@ for k,r in enumerate(model):
         assert abs(float(r[key])-float(reference[field]))<1e-6,(k,key)
     assert float(r['repeat_delta'])==0
 print('Ten cases reproduce the published tracking and nominal limit metrics within 1e-6.')
-assert (root/'runs.txt').read_text().count('SIMULATIONS COMPLETE')==2
+assert (root/'runs.txt').read_text().count('SIMULATIONS COMPLETE')>=2
+old={x['ID']:x for x in rows('before/trace.csv')}
+for r in trace:
+    assert r['Before']==old[r['ID']]['Model result']
+    assert r['Requirement']==old[r['ID']]['Requirement']
+    if r['Before'] in ('FAIL','PASS'):assert r['Model result']=='PASS',r
+print('All 11 former failures pass the model checks with unchanged requirement statements.')

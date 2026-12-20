@@ -1,46 +1,61 @@
-MATLAB session verify
-Running 1 trial 3 case 0 at 2026-12-20 15:21:41
+MATLAB session fixa1
+Running 1 trial 3 case 0 at 2026-12-20 15:34:47
 RMSE 0.12991 peak 0.31314 T4 1041.011 margin 24.774 stress 9.429
-Running 1 trial 3 case 1 at 2026-12-20 15:22:45
+Running 1 trial 3 case 1 at 2026-12-20 15:36:25
 RMSE 0.13002 peak 0.33278 T4 1040.946 margin 24.778 stress 9.433
-Running 1 trial 3 case 2 at 2026-12-20 15:23:32
+Running 1 trial 3 case 2 at 2026-12-20 15:38:02
 RMSE 0.12997 peak 0.29816 T4 1041.077 margin 24.771 stress 9.426
-Running 1 trial 3 case 3 at 2026-12-20 15:24:16
+Running 1 trial 3 case 3 at 2026-12-20 15:39:23
 RMSE 0.13667 peak 0.52632 T4 1041.011 margin 24.772 stress 9.427
-Running 1 trial 3 case 4 at 2026-12-20 15:25:05
+Running 1 trial 3 case 4 at 2026-12-20 15:40:47
 RMSE 2.45783 peak 34.97927 T4 1043.902 margin 23.881 stress 8.630
-Running 1 trial 3 case 5 at 2026-12-20 15:25:48
+SIMULATIONS COMPLETE
+MATLAB session fixa2
+Running 1 trial 3 case 5 at 2026-12-20 15:34:47
 RMSE 2.21720 peak 32.29273 T4 1067.875 margin 22.690 stress 7.601
-Running 1 trial 3 case 6 at 2026-12-20 15:26:31
+Running 1 trial 3 case 6 at 2026-12-20 15:36:26
 RMSE 0.54791 peak 2.30262 T4 1043.302 margin 24.615 stress 9.292
-Running 1 trial 3 case 7 at 2026-12-20 15:27:22
+Running 1 trial 3 case 7 at 2026-12-20 15:38:09
 RMSE 1.33779 peak 18.84537 T4 1041.011 margin 24.313 stress 9.017
-Running 1 trial 3 case 8 at 2026-12-20 15:28:20
+Running 1 trial 3 case 8 at 2026-12-20 15:39:33
 RMSE 1.36431 peak 18.85233 T4 1049.157 margin 23.780 stress 8.560
+Mode 1
+    MPC invalid: CONFIG
+MATLAB session fixa3
 Mode 1
 RMSE 252.43928 peak 1433.49156 T4 1343.817 margin 15.495 stress 2.859
 Surge / thermal samples 267 282, rpm extrema 42966.606 45180.873, final error -0.172
 SIMULATIONS COMPLETE
-MATLAB session vmodel
-Running 1 trial 3 case 0 at 2026-12-20 15:21:41
+MATLAB session fixb1
+Running 1 trial 3 case 0 at 2026-12-20 15:34:47
 RMSE 0.12991 peak 0.31314 T4 1041.011 margin 24.774 stress 9.429
-Running 1 trial 3 case 1 at 2026-12-20 15:23:04
+Running 1 trial 3 case 1 at 2026-12-20 15:36:25
 RMSE 0.13002 peak 0.33278 T4 1040.946 margin 24.778 stress 9.433
-Running 1 trial 3 case 2 at 2026-12-20 15:24:04
+Running 1 trial 3 case 2 at 2026-12-20 15:38:03
 RMSE 0.12997 peak 0.29816 T4 1041.077 margin 24.771 stress 9.426
-Running 1 trial 3 case 3 at 2026-12-20 15:25:11
+Running 1 trial 3 case 3 at 2026-12-20 15:39:24
 RMSE 0.13667 peak 0.52632 T4 1041.011 margin 24.772 stress 9.427
-Running 1 trial 3 case 4 at 2026-12-20 15:26:01
+Running 1 trial 3 case 4 at 2026-12-20 15:40:49
 RMSE 2.45783 peak 34.97927 T4 1043.902 margin 23.881 stress 8.630
-Running 1 trial 3 case 5 at 2026-12-20 15:26:56
+SIMULATIONS COMPLETE
+MATLAB session fixb2
+Running 1 trial 3 case 5 at 2026-12-20 15:34:47
 RMSE 2.21720 peak 32.29273 T4 1067.875 margin 22.690 stress 7.601
-Running 1 trial 3 case 6 at 2026-12-20 15:27:54
+Running 1 trial 3 case 6 at 2026-12-20 15:36:25
 RMSE 0.54791 peak 2.30262 T4 1043.302 margin 24.615 stress 9.292
-Running 1 trial 3 case 7 at 2026-12-20 15:28:53
+Running 1 trial 3 case 7 at 2026-12-20 15:38:07
 RMSE 1.33779 peak 18.84537 T4 1041.011 margin 24.313 stress 9.017
-Running 1 trial 3 case 8 at 2026-12-20 15:29:53
+Running 1 trial 3 case 8 at 2026-12-20 15:39:29
 RMSE 1.36431 peak 18.85233 T4 1049.157 margin 23.780 stress 8.560
+Mode 1
+    MPC invalid: CONFIG
+MATLAB session fixb3
 Mode 1
 RMSE 252.43928 peak 1433.49156 T4 1343.817 margin 15.495 stress 2.859
 Surge / thermal samples 267 282, rpm extrema 42966.606 45180.873, final error -0.172
 SIMULATIONS COMPLETE
+MATLAB session finalunits2
+COMPONENTS COMPLETE
+FRAMES COMPLETE
+MATLAB session finalscore
+SCORE COMPLETE

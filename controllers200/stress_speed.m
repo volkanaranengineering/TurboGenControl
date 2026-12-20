@@ -18,6 +18,11 @@ end
 function [dx,diag]=law(b)
 p=b.DialogPrm(1).Data;x=b.ContStates.Data;
 r=b.InputPort(1).Data;n=b.InputPort(2).Data;e=r-n;
+if p.mode==1
+ o=mpc_sample(p,x,n,r,b.CurrentTime,true);
+ if o.rejected,error('TG200:MPCTrip','MPC invalid: %s',o.reason);end
+ dx=o.dx;diag=[o.raw;o.caps(:);o.cmd];return
+end
 % Same current power request as the generator. No future power samples used.
 q=min(numel(p.estimate)-1,max(0,b.CurrentTime*400));j=min(numel(p.estimate)-1,floor(q)+1);
 u=(p.estimate(j)+(q-j+1)*(p.estimate(j+1)-p.estimate(j))-175)/25;
@@ -26,15 +31,6 @@ ff=p.cf'*phi;f=x(1);tau=p.fuel_tau_s;
 ab=[1 min(1,max(-1,(n-p.n0)/1000))]*p.lin;
 g=ab(1);a=ab(2);dx=zeros(10,1);
 switch p.mode
- case 1
-  % Frozen linear model, 10 predictions, one held input. Exact valve lag.
-  h=p.h;if abs(a)<1e-9,L=h;else,L=expm1(a*h)/a;end
-  B=(exp(a*h)-p.decay)/(a+1/tau);
-  S=g*(L-B);bias=x(2);
-  free=-exp(a*h)*e+g*B*(f-ff-bias);
-  % Scalar convex QP regularized toward trim+bias, projected below.
-  raw=ff+bias-(S'*free)/(S'*S+p.rho);
-  dx(2)=.00020*e;
  case 3
   % Filtered inverse shaft dynamics: estimate additive fuel disturbance.
   dx(3)=(n-x(3))/p.tf;dx(4)=(f-ff-x(4))/p.tf;

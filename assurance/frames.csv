@@ -1,0 +1,148 @@
+profile,test,vector,passed,valid,trip,mask,detail,raw,command
+C,TS-10,not synchronized,1,0,0,0,INHIBIT,NaN,NaN
+C,TS-10,warm start,1,1,0,0,OK,0.0514754264109111,0.0514754264109111
+C,TH-02,missing n,1,0,1,1,TRIP,NaN,NaN
+C,TH-02,unhealthy n,1,0,1,4,TRIP,NaN,NaN
+C,TH-02,n NaN,1,0,1,4,TRIP,NaN,NaN
+C,TH-02,n -Inf,1,0,1,4,TRIP,NaN,NaN
+C,TH-02,n Inf,1,0,1,4,TRIP,NaN,NaN
+C,TH-02,missing P,1,0,1,1,TRIP,NaN,NaN
+C,TH-02,unhealthy P,1,0,1,4,TRIP,NaN,NaN
+C,TH-02,P NaN,1,0,1,4,TRIP,NaN,NaN
+C,TH-02,P -Inf,1,0,1,4,TRIP,NaN,NaN
+C,TH-02,P Inf,1,0,1,4,TRIP,NaN,NaN
+C,TH-02,missing r,1,0,1,1,TRIP,NaN,NaN
+C,TH-02,unhealthy r,1,0,1,4,TRIP,NaN,NaN
+C,TH-02,r NaN,1,0,1,4,TRIP,NaN,NaN
+C,TH-02,r -Inf,1,0,1,4,TRIP,NaN,NaN
+C,TH-02,r Inf,1,0,1,4,TRIP,NaN,NaN
+C,TH-02,age -1 us,1,0,1,8,TRIP,NaN,NaN
+C,TH-02,age 0 us,1,1,0,0,OK,0.0514754264109111,0.0514754264109111
+C,TH-02,age 2499 us,1,1,0,0,OK,0.0514754264109111,0.0514754264109111
+C,TH-02,age 2500 us,1,1,0,0,OK,0.0514754264109111,0.0514754264109111
+C,TH-02,age 2501 us,1,0,1,8,TRIP,NaN,NaN
+C,TH-02,sequence 10,1,0,1,8,TRIP,NaN,NaN
+C,TH-02,sequence 11,1,0,1,8,TRIP,NaN,NaN
+C,TH-02,repeated timestamp,1,0,1,8,TRIP,NaN,NaN
+C,TH-03,wrong profile,1,0,1,2,TRIP,NaN,NaN
+C,TH-03,wrong units,1,0,1,2,TRIP,NaN,NaN
+C,TH-03,altered trim,1,0,1,2,TRIP,NaN,NaN
+C,TH-03,wrong shape,1,0,1,2,TRIP,NaN,NaN
+C,TH-03,reference 42178.17,1,0,1,64,TRIP,NaN,NaN
+C,TH-03,reference 42428.19,1,0,1,64,TRIP,NaN,NaN
+C,TH-03,load 170.99,1,0,1,64,TRIP,NaN,NaN
+C,TH-03,load 210.01,1,0,1,64,TRIP,NaN,NaN
+C,TH-03,corner 42178.18 171.00,1,1,0,0,OK,0.0151816957317682,0.0151816957317682
+C,TH-03,corner 42178.18 210.00,1,1,0,0,OK,0.03023675075545,0.03023675075545
+C,TH-03,corner 42428.18 171.00,1,1,0,0,OK,0.0735632438912615,0.0660318508566104
+C,TH-03,corner 42428.18 210.00,1,1,0,0,OK,0.0884761491107874,0.0660318508566104
+C,TS-10,invalid on startup,1,0,1,4,TRIP,NaN,NaN
+C,TS-10,wrong startup profile,1,0,1,2,TRIP,NaN,NaN
+C,TS-11,fault 1 phase -1 delay 1 us,1,0,1,4,TRIP,NaN,NaN
+C,TS-11,fault 2 phase -1 delay 1 us,1,0,1,128,ARITHMETIC,NaN,NaN
+C,TS-11,fault 3 phase -1 delay 1 us,1,0,1,1,TRIP,NaN,NaN
+C,TS-11,fault 1 phase +0 delay 0 us,1,0,1,4,TRIP,NaN,NaN
+C,TS-11,fault 2 phase +0 delay 0 us,1,0,1,128,ARITHMETIC,NaN,NaN
+C,TS-11,fault 3 phase +0 delay 0 us,1,0,1,1,TRIP,NaN,NaN
+C,TS-11,fault 1 phase +1 delay 2499 us,1,0,1,4,TRIP,NaN,NaN
+C,TS-11,fault 2 phase +1 delay 2499 us,1,0,1,128,ARITHMETIC,NaN,NaN
+C,TS-11,fault 3 phase +1 delay 2499 us,1,0,1,1,TRIP,NaN,NaN
+C,TS-11,missed deadline,1,0,1,1,TRIP,NaN,NaN
+C,TS-11,invalid data,1,0,1,4,TRIP,NaN,NaN
+C,TS-11,prediction overflow,1,0,1,128,ARITHMETIC,NaN,NaN
+C,TH-09,overflow before commit,1,0,1,128,ARITHMETIC,NaN,NaN
+C,TH-09,internal arithmetic or calibration fault 1,1,0,1,128,CONFIG,NaN,NaN
+C,TH-09,internal arithmetic or calibration fault 2,1,0,1,128,ARITHMETIC,NaN,NaN
+C,TH-09,internal arithmetic or calibration fault 3,1,0,1,128,BOUNDS,NaN,NaN
+C,TH-09,internal arithmetic or calibration fault 4,1,0,1,2,TRIP,NaN,NaN
+C,TH-09,internal arithmetic or calibration fault 5,1,0,1,128,ARITHMETIC,NaN,NaN
+C,TH-09,invalid divisor,1,0,1,2,TRIP,NaN,NaN
+C,TH-09,inverted interval,1,0,1,2,TRIP,NaN,NaN
+C,TH-09,invalid coefficient,1,0,1,2,TRIP,NaN,NaN
+C,TH-11,simultaneous faults,1,0,1,20,TRIP,NaN,NaN
+C,TH-11,preserve first mask,1,0,1,20,TRIP,NaN,NaN
+C,TS-12,held reset,1,0,1,20,TRIP,NaN,NaN
+C,TS-12,no reset,1,0,1,20,TRIP,NaN,NaN
+C,TS-12,unsynchronized reset,1,0,1,20,TRIP,NaN,NaN
+C,TH-11,inhibit on qualified reset,1,0,0,0,INHIBIT,NaN,NaN
+C,TS-12,fresh re-entry,1,1,0,0,OK,0.0514754264109111,0.0514754264109111
+C,TH-13,protect overrides demand,1,0,1,16,TRIP,NaN,NaN
+C,TH-13,removal without reset,1,0,1,16,TRIP,NaN,NaN
+C,TH-05,error -100 expected 0.0281420052827537,1,1,0,0,OK,0.0281420052827537,0.0281420052827537
+C,TH-05,error 0 expected 0.0514754264109111,1,1,0,0,OK,0.0514754264109111,0.0514754264109111
+C,TH-05,error 100 expected 0.0747918418353952,1,1,0,0,OK,0.0747918418353952,0.0660318508566104
+H,TS-10,not synchronized,1,0,0,0,INHIBIT,NaN,NaN
+H,TS-10,warm start,1,1,0,0,OK,0.0448999554292262,0.0448999554292262
+H,TH-02,missing n,1,0,1,1,TRIP,NaN,NaN
+H,TH-02,unhealthy n,1,0,1,4,TRIP,NaN,NaN
+H,TH-02,n NaN,1,0,1,4,TRIP,NaN,NaN
+H,TH-02,n -Inf,1,0,1,4,TRIP,NaN,NaN
+H,TH-02,n Inf,1,0,1,4,TRIP,NaN,NaN
+H,TH-02,missing P,1,0,1,1,TRIP,NaN,NaN
+H,TH-02,unhealthy P,1,0,1,4,TRIP,NaN,NaN
+H,TH-02,P NaN,1,0,1,4,TRIP,NaN,NaN
+H,TH-02,P -Inf,1,0,1,4,TRIP,NaN,NaN
+H,TH-02,P Inf,1,0,1,4,TRIP,NaN,NaN
+H,TH-02,missing r,1,0,1,1,TRIP,NaN,NaN
+H,TH-02,unhealthy r,1,0,1,4,TRIP,NaN,NaN
+H,TH-02,r NaN,1,0,1,4,TRIP,NaN,NaN
+H,TH-02,r -Inf,1,0,1,4,TRIP,NaN,NaN
+H,TH-02,r Inf,1,0,1,4,TRIP,NaN,NaN
+H,TH-02,age -1 us,1,0,1,8,TRIP,NaN,NaN
+H,TH-02,age 0 us,1,1,0,0,OK,0.0448999554292262,0.0448999554292262
+H,TH-02,age 2499 us,1,1,0,0,OK,0.0448999554292262,0.0448999554292262
+H,TH-02,age 2500 us,1,1,0,0,OK,0.0448999554292262,0.0448999554292262
+H,TH-02,age 2501 us,1,0,1,8,TRIP,NaN,NaN
+H,TH-02,sequence 10,1,0,1,8,TRIP,NaN,NaN
+H,TH-02,sequence 11,1,0,1,8,TRIP,NaN,NaN
+H,TH-02,repeated timestamp,1,0,1,8,TRIP,NaN,NaN
+H,TH-03,wrong profile,1,0,1,2,TRIP,NaN,NaN
+H,TH-03,wrong units,1,0,1,2,TRIP,NaN,NaN
+H,TH-03,altered trim,1,0,1,2,TRIP,NaN,NaN
+H,TH-03,wrong shape,1,0,1,2,TRIP,NaN,NaN
+H,TH-03,truncated grid,1,0,1,2,TRIP,NaN,NaN
+H,TH-03,speed 42659.99,1,0,1,128,DOMAIN,NaN,NaN
+H,TH-03,speed 45540.01,1,0,1,128,DOMAIN,NaN,NaN
+H,TH-03,reference 42999.99,1,0,1,64,TRIP,NaN,NaN
+H,TH-03,reference 45000.01,1,0,1,64,TRIP,NaN,NaN
+H,TH-03,load 149.99,1,0,1,64,TRIP,NaN,NaN
+H,TH-03,load 200.01,1,0,1,64,TRIP,NaN,NaN
+H,TH-03,corner 43000.00 150.00,1,1,0,0,OK,-0.229570853963306,0.0149800567040663
+H,TH-03,corner 43000.00 200.00,1,1,0,0,OK,-0.206966126494665,0.0149800567040663
+H,TH-03,corner 45000.00 150.00,1,1,0,0,OK,0.301417062761856,0.0485706519522552
+H,TH-03,corner 45000.00 200.00,1,1,0,0,OK,0.319195483916763,0.0485706519522552
+H,TS-10,invalid on startup,1,0,1,4,TRIP,NaN,NaN
+H,TS-10,wrong startup profile,1,0,1,2,TRIP,NaN,NaN
+H,TS-11,fault 1 phase -1 delay 1 us,1,0,1,4,TRIP,NaN,NaN
+H,TS-11,fault 2 phase -1 delay 1 us,1,0,1,128,ARITHMETIC,NaN,NaN
+H,TS-11,fault 3 phase -1 delay 1 us,1,0,1,1,TRIP,NaN,NaN
+H,TS-11,fault 1 phase +0 delay 0 us,1,0,1,4,TRIP,NaN,NaN
+H,TS-11,fault 2 phase +0 delay 0 us,1,0,1,128,ARITHMETIC,NaN,NaN
+H,TS-11,fault 3 phase +0 delay 0 us,1,0,1,1,TRIP,NaN,NaN
+H,TS-11,fault 1 phase +1 delay 2499 us,1,0,1,4,TRIP,NaN,NaN
+H,TS-11,fault 2 phase +1 delay 2499 us,1,0,1,128,ARITHMETIC,NaN,NaN
+H,TS-11,fault 3 phase +1 delay 2499 us,1,0,1,1,TRIP,NaN,NaN
+H,TS-11,missed deadline,1,0,1,1,TRIP,NaN,NaN
+H,TS-11,invalid data,1,0,1,4,TRIP,NaN,NaN
+H,TS-11,prediction overflow,1,0,1,128,ARITHMETIC,NaN,NaN
+H,TH-09,overflow before commit,1,0,1,128,ARITHMETIC,NaN,NaN
+H,TH-09,internal arithmetic or calibration fault 1,1,0,1,128,CONFIG,NaN,NaN
+H,TH-09,internal arithmetic or calibration fault 2,1,0,1,128,ARITHMETIC,NaN,NaN
+H,TH-09,internal arithmetic or calibration fault 3,1,0,1,128,BOUNDS,NaN,NaN
+H,TH-09,internal arithmetic or calibration fault 4,1,0,1,2,TRIP,NaN,NaN
+H,TH-09,internal arithmetic or calibration fault 5,1,0,1,128,ARITHMETIC,NaN,NaN
+H,TH-09,invalid divisor,1,0,1,2,TRIP,NaN,NaN
+H,TH-09,inverted interval,1,0,1,2,TRIP,NaN,NaN
+H,TH-09,invalid coefficient,1,0,1,2,TRIP,NaN,NaN
+H,TH-11,simultaneous faults,1,0,1,20,TRIP,NaN,NaN
+H,TH-11,preserve first mask,1,0,1,20,TRIP,NaN,NaN
+H,TS-12,held reset,1,0,1,20,TRIP,NaN,NaN
+H,TS-12,no reset,1,0,1,20,TRIP,NaN,NaN
+H,TS-12,unsynchronized reset,1,0,1,20,TRIP,NaN,NaN
+H,TH-11,inhibit on qualified reset,1,0,0,0,INHIBIT,NaN,NaN
+H,TS-12,fresh re-entry,1,1,0,0,OK,0.0448999554292262,0.0448999554292262
+H,TH-13,protect overrides demand,1,0,1,16,TRIP,NaN,NaN
+H,TH-13,removal without reset,1,0,1,16,TRIP,NaN,NaN
+H,TH-05,error -100 expected 0.0184768475972481,1,1,0,0,OK,0.0184768475972481,0.0184768475972481
+H,TH-05,error 0 expected 0.0448999554292262,1,1,0,0,OK,0.0448999554292262,0.0448999554292262
+H,TH-05,error 100 expected 0.0713343239540776,1,1,0,0,OK,0.0713343239540776,0.0485706519522552

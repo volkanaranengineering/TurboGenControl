@@ -1,12 +1,12 @@
 # TG200 MPC requirements and preliminary safety assessment
 
-**Engineering review baseline · English · revision 1**
+**Engineering review baseline · English · revision 2**
 
-The warm synchronized TG200 study exercises a speed-scheduled linear predictive fuel controller. The present decision is **retain the simulation baseline for research and withhold operational acceptance**. The main unresolved issues are invalid data handling, numerical singularities, incompatible fuel bounds and independent protection. The test program intentionally leaves the reference controller unchanged so failed tests remain reproducible.
+The [correction assessment](changes.md) links the eleven failed requirements to their fixes. The [comparison](evidence.md) shows the change in each disposition. **Retain the research model and withhold operational acceptance.** The command receiver is tested separately from the continuous Simulink loop. Physical shutdown authority, hardware deadlines and compressor correlation remain unresolved.
 
 ## Verification summary
 
-Two fresh Simulink series produced identical traces for the climb, eight parameter changes and the hot cycle. Of 48 requirement rows, **27 passed the exercised model checks, 11 failed, 3 have partial evidence and 7 remain open**. The faults include nonfinite inputs producing finite commands, unguarded predictor singularities and incorrect handling of infeasible fuel limits.
+Two fresh simulation series reproduced the climb, eight single-parameter changes and the hot cycle. All eleven prior failures passed the exercised model checks. Of 48 rows, 41 passed, three have partial evidence and four remain open. The component and logical receiver suites recorded [78 grouped component checks](components.csv) and [147 frame checks](frames.csv). The earlier [trace matrix](before/trace.csv) is retained.
 
 Climb RMSE was 0.130 rpm. The largest variation RMSE was 2.458 rpm at 95% heating value. Hot-cycle RMSE reached 252.44 rpm with a peak absolute error of 1433.49 rpm. The nominal minimum margin was 15.495% and maximum T4 was 1343.82 K. The alternative curve fell to 2.859%, leaving physical surge protection unresolved.
 
@@ -55,5 +55,5 @@ ID | Owner | Decision and exit evidence
 A1 | Aircraft systems and safety | Define installation, mission exposure, failure conditions, severity, power continuity and software level through an approved functional hazard assessment.
 A2 | Propulsion and safety | Establish measured surge boundary, physical shaft and thermal limits, uncertainty, damage times and safe responses for each operating mode.
 A3 | Controls and platform | Approve calibration ranges and integrity, synchronization, actuator tolerance and dwell, deadlines, position sensing, watchdog and independent intervention architecture.
-A4 | Software and verification | Correct the recorded failures under change control. Repeat failed vectors and all regressions, add unseen combined variations, validate discretization and complete target evidence.
+A4 | Software and verification | Integrate the corrected model on target, repeat fault injections, add unseen combined variations, validate discretization and complete target evidence.
 A5 | Safety and reliability | Update the FMECA and trees with validated architecture, common-cause analysis, proof-test intervals, exposure and justified reliability data.

@@ -51,6 +51,14 @@ FT5 = D·U, where U is failure of independent reconciliation to detect the loss 
 
 ## Current model versus proposed architecture
 
-The independent protective path is absent in the reference. For interpreting the model set O, T and S true. Each primary initiating event then becomes a single-event path under the stated demand definition. The paired cut sets describe a candidate architecture only. They confer no reliability credit. Each expression is a sum of products with no term containing another term, so its listed products are minimal under the stated Boolean assumptions.
+The independent physical protective path remains absent in revision 2. For interpreting the model set O, T and S true. Each primary initiating event then becomes a single-event path under the stated demand definition. The paired cut sets describe a candidate architecture only. They confer no reliability credit. Each expression is a sum of products with no term containing another term, so its listed products are minimal under the stated Boolean assumptions.
 
 Resolve single causes first. Review shared power, clock, speed pickoff, calibration tooling, sensor location, environment, software and isolation valve. Next, demonstrate protection before each hazard time, including a primary computer freeze. Finally, reassess time ordering, dormant failures, proof-test intervals and alternate supply. Static gates do not resolve recovery races. Do not multiply probabilities without justified independence or assign random failure rates to software defects.
+
+## Revision 2 refinement of the command paths
+
+For each occurrence of Q, K and W above, separate an initiating condition from its escape. Write Q = Qcommon + Qinit·Qescape, K = Kcommon + Kinit·Kescape and W = Wcommon + Winit·Wescape. A common term causes the same dangerous output while defeating its check. Qinit covers undefined arithmetic, Kinit covers invalid calibration and Winit covers a missing or late message. The escape event means that a hazardous normal command survives the corresponding check.
+
+For example, {Q,O} expands to {Qcommon,O} and {Qinit,Qescape,O}. Apply the same substitution to each listed cut containing Q, K or W, retaining the other members and removing supersets. This is a refinement of the original minimal sets at the software boundary. It adds no independence credit. [Component injections](components.csv) test Qescape and Kescape for specific vectors. [Receiver tests](frames.csv) exercise Wescape only when a receiver tick occurs. A stalled receiver or a shared reference error can still defeat the check.
+
+A rejected transaction may instead interrupt generation. In FT4 expand F into a spurious trip or a valid protective rejection that prevents required delivery. Both branches require R for loss of supplied power under this tree. Verify transfer and restart sequencing. The static gates cannot prove timing, and O, T and S remain unavailable in the simulated plant.

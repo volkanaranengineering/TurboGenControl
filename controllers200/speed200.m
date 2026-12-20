@@ -14,6 +14,12 @@ end
 function deriv(b)
 p=b.DialogPrm(1).Data;x=b.ContStates.Data;
 r=b.InputPort(1).Data;n=b.InputPort(2).Data;e=r-n;
+if p.mode==1
+ p.estimate=p.command;p.noisy=false;p.actualTau=p.fuel_tau_s;
+ o=mpc_sample(p,x,n,r,b.CurrentTime,false);
+ if o.rejected,error('TG200:MPCTrip','MPC invalid: %s',o.reason);end
+ b.Derivatives.Data=o.dx;return
+end
 % Same current power request as the generator. No future power samples used.
 t=min(40,max(0,b.CurrentTime));j=min(39,floor(t))+1;
 u=(p.command(j,2)+(t-j+1)*(p.command(j+1,2)-p.command(j,2))-190000)/10000;
@@ -22,15 +28,6 @@ ff=p.cf'*phi;f=x(1);tau=p.fuel_tau_s;
 ab=[1 min(1,max(-1,(n-p.n0)/125))]*p.lin;
 g=ab(1);a=ab(2);dx=zeros(10,1);
 switch p.mode
- case 1
-  % Frozen linear model, 10 predictions, one held input. Exact valve lag.
-  h=p.h;L=(exp(a*h)-1)./a;
-  B=(exp(a*h)-p.decay)/(a+1/tau);
-  S=g*(L-B);bias=x(2);
-  free=-exp(a*h)*e+g*B*(f-ff-bias);
-  % Scalar convex QP regularized toward trim+bias, projected below.
-  raw=ff+bias-(S'*free)/(S'*S+p.rho);
-  dx(2)=.00020*e;
  case 2
   % Normalized gradient adaptation of all six quadratic coefficients.
   raw=ff+x(5:10)'*phi+p.k*e;
