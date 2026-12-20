@@ -1,0 +1,75 @@
+profile,test,passed,observation
+C,TM-01,1,nonzero prefill
+C,TM-01,1,NaN prefill
+C,TM-02,1,all midpoints and endpoints including out-of-time queries
+C,TM-03,1,112 basis and fitted trim vectors
+C,TM-04,1,five schedule points
+C,TM-05,1,fixture horizon and decay
+C,TM-06,1,a=-5 max error 1.38778e-17
+C,TM-06,1,a=1 max error 1.07553e-16
+C,TM-07,0,a=0 max error Inf
+C,TM-07,0,a=-33.33333333333334 max error Inf
+C,TM-07,0,a=1e-12 max error 0.000107026
+C,TM-07,0,a=-33.33333333333233 max error 0.000148517
+C,TM-07,0,a=-1e-12 max error 3.99639e-05
+C,TM-07,0,a=-33.33333333333434 max error 7.31145e-05
+C,TM-07,0,a=1e-08 max error 4.12452e-09
+C,TM-07,0,a=-1e-08 max error 4.14952e-09
+C,TM-07,0,a=-33.33333332333333 max error 9.89905e-09
+C,TM-07,0,a=-33.33333334333334 max error 6.75811e-09
+C,TM-08,1,40 matrix exponential comparisons
+C,TM-09,1,constant and zero sensitivity
+C,TM-10,1,nine trim minima
+C,TM-13,1,48 feasible projections
+C,TM-13,0,infeasible interval returned 0.015000 without rejection
+C,TM-14,1,14 valve slope tests
+C,TM-15,1,anti-windup signs and boundaries
+C,TM-18,0,zero actual lag yielded rate -0.066666667 without rejection
+C,TM-18,0,infinite gain yielded raw NaN without rejection
+C,TH-02,0,NaN speed returned raw NaN cmd 0.06603185
+C,TH-02,0,Inf reference returned raw NaN cmd 0.06603185
+C,TM-18,0,negative lag returned raw 0.05536726 cmd 0.05536726
+C,TM-18,0,zero rate returned raw 0.05536726 cmd 0.05536726
+C,TM-18,0,negative rate returned raw 0.05536726 cmd 0.05536726
+C,TM-18,0,squared sensitivity overflow returned raw NaN cmd 0.06603185
+H,TM-01,1,nonzero prefill
+H,TM-01,1,NaN prefill
+H,TM-02,1,all midpoints and endpoints including out-of-time queries
+H,TM-03,1,112 basis and fitted trim vectors
+H,TM-04,1,five schedule points
+H,TM-05,1,fixture horizon and decay
+H,TM-06,1,a=-5 max error 6.93889e-18
+H,TM-06,1,a=1 max error 6.93889e-18
+H,TM-07,1,a=0 max error 6.93889e-18
+H,TM-07,0,a=-33.33333333333334 max error Inf
+H,TM-07,1,a=1e-12 max error 1.25594e-15
+H,TM-07,0,a=-33.33333333333233 max error 0.000148517
+H,TM-07,1,a=-1e-12 max error 1.249e-15
+H,TM-07,0,a=-33.33333333333434 max error 7.31145e-05
+H,TM-07,1,a=1e-08 max error 6.93889e-18
+H,TM-07,1,a=-1e-08 max error 6.93889e-18
+H,TM-07,0,a=-33.33333332333333 max error 9.89905e-09
+H,TM-07,0,a=-33.33333334333334 max error 6.75811e-09
+H,TM-08,1,40 matrix exponential comparisons
+H,TM-09,1,constant and zero sensitivity
+H,TM-11,1,33 knots and 32 midpoints
+H,TM-12,0,n=42659.99 returned command 0.0411753487 without rejection
+H,TM-12,0,n=45540.01 returned command 0.0149800567 without rejection
+H,TM-13,1,48 feasible projections
+H,TM-13,0,infeasible interval returned 0.015000 without rejection
+H,TM-14,1,14 valve slope tests
+H,TM-16,1,anti-windup signs and boundaries
+H,TM-18,0,zero actual lag yielded rate -0.066666667 without rejection
+H,TM-18,0,infinite gain yielded raw NaN without rejection
+H,TH-02,0,NaN speed returned raw NaN cmd 0.04117535
+H,TH-02,0,Inf reference returned raw NaN cmd 0.04857065
+H,TM-18,0,negative lag returned raw 0.03536007 cmd 0.03536007
+H,TM-18,0,zero rate returned raw 0.03536007 cmd 0.03536007
+H,TM-18,0,negative rate returned raw 0.03536007 cmd 0.03536007
+H,TM-18,0,squared sensitivity overflow returned raw NaN cmd 0.04857065
+H,TM-12,0,duplicate node returned 0.03536007
+H,TM-12,0,missing node returned 0.03536007
+H,TM-12,0,wrong spacing returned 0.03536007
+H,TM-12,0,NaN cap returned 0.03536007
+H,TM-17,1,nine tie and excess vectors
+H,TM-19,1,equality and terminal interval

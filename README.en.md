@@ -2,7 +2,7 @@
 
 Tracking and protection in a 200 kW turbogenerator
 
-[Thesis PDF](thesis/TurboGenControl.pdf) · [Full text](thesis/THESIS.md) · [Reproduction guide](REPRODUCE.md) · [Second review](reviews/round-2.md) · [Corrections](reviews/resolution.md)
+[Thesis PDF](thesis/TurboGenControl.pdf) · [Full text](thesis/THESIS.md) · [Reproduction guide](REPRODUCE.md) · [Second review](reviews/round-2.md) · [Corrections](reviews/resolution.md) · [MPC requirements, verification and safety analyses](assurance/README.md)
 
 Which fuel controller tracks a changing shaft-speed command most closely, and what changes when thermal and compressor limits restrict fuel? This study compares six laws on one 40 s climb segment and three of them on a separate 15 s acceleration. A 30-minute synthetic mission supplies the climb commands and the baseline operating context.
 

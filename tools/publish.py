@@ -96,14 +96,14 @@ def md(page,pre=''):
                 out.append(s)
     return '\n\n'.join(out)
 (root/('thesis/TEZ.md' if tr else 'thesis/THESIS.md')).write_text('\n\n'.join(md(p,'../') for p in pages),encoding='utf-8')
-intro=['# '+pages[0][0],pages[0][1][3:],'[Thesis PDF](thesis/TurboGenControl.pdf) · [Full text](thesis/THESIS.md) · [Reproduction guide](REPRODUCE.md) · [Second review](reviews/round-2.md) · [Corrections](reviews/resolution.md)']
+intro=['# '+pages[0][0],pages[0][1][3:],'[Thesis PDF](thesis/TurboGenControl.pdf) · [Full text](thesis/THESIS.md) · [Reproduction guide](REPRODUCE.md) · [Second review](reviews/round-2.md) · [Corrections](reviews/resolution.md) · [MPC requirements, verification and safety analyses](assurance/README.md)']
 intro+=['\n\n'.join(pages[1][1:4]),'![TG200 recovery](figures/recovery.png)',pages[0][-1][9:]]
 for page in pages:
     if page[0].startswith(('7   ','8.2 ','11.3 ','12   ')):intro.append(md(page))
 intro+=['## Data and code','[Mission](mission30/) · [Plant and component source](TG200/) · [Controller code and traces](controllers200/) · [All 54 comparisons](controllers200/six_cases.csv) · [Stress scores](controllers200/stress_results.csv) · [References](thesis/TurboGenControl.pdf#page=28)','This page is generated from the thesis source by tools/publish.py.']
 if tr:
     intro=['# '+pages[0][0],pages[0][1][3:],
-        '[Tez (PDF)](thesis/TurboGenControl-TR.pdf) · [Tam metin](thesis/TEZ.md) · [Terim tercihleri](thesis/TERIMLER.md) · [English](README.en.md)',
+        '[Tez (PDF)](thesis/TurboGenControl-TR.pdf) · [Tam metin](thesis/TEZ.md) · [Terim tercihleri](thesis/TERIMLER.md) · [English](README.en.md) · [MPC gereksinimleri, doğrulama ve emniyet analizleri (İngilizce)](assurance/README.md)',
         '\n\n'.join(pages[1][1:4]),'![Hızlı ivmelenme sırasında mil hızı ve izleme hatası](figures/tr/recovery.png)',pages[0][-1][9:]]
     for p in pages:
         if p[0].startswith(('7   ','8   ','8.2 ','11.3 ','12   ')):intro.append(md(p))

@@ -2,7 +2,7 @@
 
 200 kW’lık bir türbojeneratörde referans izleme ve işletme sınırlarının korunması
 
-[Tez (PDF)](thesis/TurboGenControl-TR.pdf) · [Tam metin](thesis/TEZ.md) · [Terim tercihleri](thesis/TERIMLER.md) · [English](README.en.md)
+[Tez (PDF)](thesis/TurboGenControl-TR.pdf) · [Tam metin](thesis/TEZ.md) · [Terim tercihleri](thesis/TERIMLER.md) · [English](README.en.md) · [MPC gereksinimleri, doğrulama ve emniyet analizleri (İngilizce)](assurance/README.md)
 
 Değişen mil hızı referansını hangi kontrolör en küçük hatayla izler? Yanma odası çıkış sıcaklığı ve kompresörün pompaj marjı yakıt debisini sınırladığında bu sıralama nasıl değişir? Bu çalışmada altı kontrolör 40 saniyelik bir tırmanış kesitinde karşılaştırılmış, bunlardan üçü ayrıca 15 saniyelik bir ivmelenme deneyinde incelenmiştir. Tırmanış komutları ile başlangıç modeli için karşılaştırma verileri, 30 dakikalık sentetik bir görev profilinden alınmıştır.
 
