@@ -6,7 +6,9 @@ for k=0:9
  hot=k==9;
  if hot,name='stress1.mat';else,name=sprintf('six_1_3_%d.mat',k);end
  a=folder;b=repeat;
- if iscell(folder),part=1+(k>=5)+hot;a=folder{part};b=repeat{part};end
+ part=1+(k>=5)+hot;
+ if iscell(folder),a=folder{part};end
+ if iscell(repeat),b=repeat{part};end
  d=load(fullfile(a,name));other=load(fullfile(b,name));assert(isequal(d.trace,other.trace));z=d.trace;p=d.ctl;
  t=z(:,1)-218*(~hot);e=z(:,4)-z(:,3);f=z(:,6)/.45359237;
  assert(all(isfinite(z(:))) && max(abs(e-z(:,5)))<1e-8 && d.residual<=1e-9);

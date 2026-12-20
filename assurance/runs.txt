@@ -1,61 +1,100 @@
-MATLAB session fixa1
-Running 1 trial 3 case 0 at 2026-12-20 15:34:47
+MATLAB session slxa
+Running 1 trial 3 case 0 at 2026-12-20 20:09:17
 RMSE 0.12991 peak 0.31314 T4 1041.011 margin 24.774 stress 9.429
-Running 1 trial 3 case 1 at 2026-12-20 15:36:25
+Running 1 trial 3 case 1 at 2026-12-20 20:10:30
 RMSE 0.13002 peak 0.33278 T4 1040.946 margin 24.778 stress 9.433
-Running 1 trial 3 case 2 at 2026-12-20 15:38:02
+Running 1 trial 3 case 2 at 2026-12-20 20:11:22
 RMSE 0.12997 peak 0.29816 T4 1041.077 margin 24.771 stress 9.426
-Running 1 trial 3 case 3 at 2026-12-20 15:39:23
+Running 1 trial 3 case 3 at 2026-12-20 20:12:23
 RMSE 0.13667 peak 0.52632 T4 1041.011 margin 24.772 stress 9.427
-Running 1 trial 3 case 4 at 2026-12-20 15:40:47
+Running 1 trial 3 case 4 at 2026-12-20 20:13:22
 RMSE 2.45783 peak 34.97927 T4 1043.902 margin 23.881 stress 8.630
-SIMULATIONS COMPLETE
-MATLAB session fixa2
-Running 1 trial 3 case 5 at 2026-12-20 15:34:47
+Running 1 trial 3 case 5 at 2026-12-20 20:14:17
 RMSE 2.21720 peak 32.29273 T4 1067.875 margin 22.690 stress 7.601
-Running 1 trial 3 case 6 at 2026-12-20 15:36:26
+Running 1 trial 3 case 6 at 2026-12-20 20:15:11
 RMSE 0.54791 peak 2.30262 T4 1043.302 margin 24.615 stress 9.292
-Running 1 trial 3 case 7 at 2026-12-20 15:38:09
+Running 1 trial 3 case 7 at 2026-12-20 20:16:05
 RMSE 1.33779 peak 18.84537 T4 1041.011 margin 24.313 stress 9.017
-Running 1 trial 3 case 8 at 2026-12-20 15:39:33
+Running 1 trial 3 case 8 at 2026-12-20 20:16:58
 RMSE 1.36431 peak 18.85233 T4 1049.157 margin 23.780 stress 8.560
-Mode 1
-    MPC invalid: CONFIG
-MATLAB session fixa3
 Mode 1
 RMSE 252.43928 peak 1433.49156 T4 1343.817 margin 15.495 stress 2.859
 Surge / thermal samples 267 282, rpm extrema 42966.606 45180.873, final error -0.172
 SIMULATIONS COMPLETE
-MATLAB session fixb1
-Running 1 trial 3 case 0 at 2026-12-20 15:34:47
+MATLAB session slxb
+Running 1 trial 3 case 0 at 2026-12-20 20:09:15
 RMSE 0.12991 peak 0.31314 T4 1041.011 margin 24.774 stress 9.429
-Running 1 trial 3 case 1 at 2026-12-20 15:36:25
+Running 1 trial 3 case 1 at 2026-12-20 20:10:29
 RMSE 0.13002 peak 0.33278 T4 1040.946 margin 24.778 stress 9.433
-Running 1 trial 3 case 2 at 2026-12-20 15:38:03
+Running 1 trial 3 case 2 at 2026-12-20 20:11:23
 RMSE 0.12997 peak 0.29816 T4 1041.077 margin 24.771 stress 9.426
-Running 1 trial 3 case 3 at 2026-12-20 15:39:24
+Running 1 trial 3 case 3 at 2026-12-20 20:12:26
 RMSE 0.13667 peak 0.52632 T4 1041.011 margin 24.772 stress 9.427
-Running 1 trial 3 case 4 at 2026-12-20 15:40:49
+Running 1 trial 3 case 4 at 2026-12-20 20:13:28
 RMSE 2.45783 peak 34.97927 T4 1043.902 margin 23.881 stress 8.630
-SIMULATIONS COMPLETE
-MATLAB session fixb2
-Running 1 trial 3 case 5 at 2026-12-20 15:34:47
+Running 1 trial 3 case 5 at 2026-12-20 20:14:23
 RMSE 2.21720 peak 32.29273 T4 1067.875 margin 22.690 stress 7.601
-Running 1 trial 3 case 6 at 2026-12-20 15:36:25
+Running 1 trial 3 case 6 at 2026-12-20 20:15:18
 RMSE 0.54791 peak 2.30262 T4 1043.302 margin 24.615 stress 9.292
-Running 1 trial 3 case 7 at 2026-12-20 15:38:07
+Running 1 trial 3 case 7 at 2026-12-20 20:16:14
 RMSE 1.33779 peak 18.84537 T4 1041.011 margin 24.313 stress 9.017
-Running 1 trial 3 case 8 at 2026-12-20 15:39:29
+Running 1 trial 3 case 8 at 2026-12-20 20:17:08
 RMSE 1.36431 peak 18.85233 T4 1049.157 margin 23.780 stress 8.560
-Mode 1
-    MPC invalid: CONFIG
-MATLAB session fixb3
 Mode 1
 RMSE 252.43928 peak 1433.49156 T4 1343.817 margin 15.495 stress 2.859
 Surge / thermal samples 267 282, rpm extrema 42966.606 45180.873, final error -0.172
 SIMULATIONS COMPLETE
-MATLAB session finalunits2
+MATLAB session guarded1
+Running 1 trial 3 case 0 at 2026-12-20 20:12:13
+RMSE 0.12991 peak 0.31314 T4 1041.011 margin 24.774 stress 9.429
+Running 1 trial 3 case 1 at 2026-12-20 20:13:26
+RMSE 0.13002 peak 0.33278 T4 1040.946 margin 24.778 stress 9.433
+Running 1 trial 3 case 2 at 2026-12-20 20:14:18
+RMSE 0.12997 peak 0.29816 T4 1041.077 margin 24.771 stress 9.426
+Running 1 trial 3 case 3 at 2026-12-20 20:15:11
+RMSE 0.13667 peak 0.52632 T4 1041.011 margin 24.772 stress 9.427
+Running 1 trial 3 case 4 at 2026-12-20 20:16:05
+RMSE 2.45783 peak 34.97927 T4 1043.902 margin 23.881 stress 8.630
+SIMULATIONS COMPLETE
+MATLAB session guarded2
+Running 1 trial 3 case 5 at 2026-12-20 20:12:11
+RMSE 2.21720 peak 32.29273 T4 1067.875 margin 22.690 stress 7.601
+Running 1 trial 3 case 6 at 2026-12-20 20:13:29
+RMSE 0.54791 peak 2.30262 T4 1043.302 margin 24.615 stress 9.292
+Running 1 trial 3 case 7 at 2026-12-20 20:14:24
+RMSE 1.33779 peak 18.84537 T4 1041.011 margin 24.313 stress 9.017
+Running 1 trial 3 case 8 at 2026-12-20 20:15:19
+RMSE 1.36431 peak 18.85233 T4 1049.157 margin 23.780 stress 8.560
+SIMULATIONS COMPLETE
+Mode 1
+RMSE 252.43928 peak 1433.49156 T4 1343.817 margin 15.495 stress 2.859
+Surge / thermal samples 267 282, rpm extrema 42966.606 45180.873, final error -0.172
+SIMULATIONS COMPLETE
+MATLAB session nfinal
+NATIVE TESTS COMPLETE
+CAPTURE COMPLETE 200 controller blocks including root
+MATLAB session extra3
 COMPONENTS COMPLETE
 FRAMES COMPLETE
-MATLAB session finalscore
+NATIVE TESTS COMPLETE
+BOUNDARIES COMPLETE
+MATLAB session slxaudit3
+Case 0 maximum column deltas [0 0 0 8.79663276e-09 8.79663276e-09 3.17721544e-13 4.0576208e-07 1.10296064e-07 9.68976899e-08 7.56017471e-12 1.8995916e-13 3.43535866e-10 1.58362456e-09]
+Case 1 maximum column deltas [0 0 0 1.097942e-08 1.097942e-08 3.79980769e-13 4.05751166e-07 1.10296195e-07 9.68978e-08 1.05728759e-11 2.37032616e-13 2.43168152e-10 1.58363878e-09]
+Case 2 maximum column deltas [0 0 0 7.28323357e-09 7.28323357e-09 2.73496503e-13 4.05683409e-07 1.10273902e-07 9.68781926e-08 6.36646291e-12 1.57096558e-13 2.43129072e-10 1.58331215e-09]
+Case 3 maximum column deltas [0 0 0 1.20053301e-09 1.20053301e-09 4.12170298e-14 1.4840225e-08 3.53219676e-09 3.10380521e-09 1.02318154e-12 2.58681965e-14 3.22408766e-12 5.5669469e-11]
+Case 4 maximum column deltas [0 0 0 3.63797881e-11 3.63797881e-11 1.59941504e-15 4.09272616e-11 3.31112915e-12 2.90789615e-12 1.13686838e-13 7.77156117e-16 1.687539e-14 4.39648318e-14]
+Case 5 maximum column deltas [0 0 0 3.63797881e-11 3.63797881e-11 1.45716772e-15 3.93356459e-11 3.75166564e-12 3.32889272e-12 1.70530257e-13 7.77156117e-16 1.687539e-14 5.15143483e-14]
+Case 6 maximum column deltas [0 0 0 3.63797881e-11 3.63797881e-11 3.04911193e-05 0.822389733 0.0525661769 0.0461923198 1.70530257e-13 9.99200722e-16 0.000231942983 0.000708804282]
+[Warning: Investigate sample differences in case 6]
+Case 7 maximum column deltas [0 0 0 1.79716153e-09 1.79716153e-09 4.09498824e-14 3.82303824e-08 9.95192551e-09 8.73849793e-09 1.08002496e-12 3.87467836e-14 2.28173036e-12 1.52750257e-10]
+Case 8 maximum column deltas [0 0 0 8.70204531e-09 8.70204531e-09 3.14342302e-13 4.03033596e-07 1.095535e-07 9.62454791e-08 7.56017471e-12 1.87738713e-13 2.41442422e-10 1.57303193e-09]
+Case 9 maximum column deltas [0 0 0 2.91038305e-11 2.91038305e-11 1.09287579e-15 4.66116035e-11 2.9345415e-12 2.68585154e-12 1.13686838e-13 8.8817842e-16 3.90798505e-14 3.95239397e-14 2.86742852e-13 2.22044605e-16 1.06303855e-14 5.3498872e-15]
 SCORE COMPLETE
+NATIVE AUDIT COMPLETE
+MATLAB session endpoint
+Running 1 trial 3 case 6 at 2026-12-20 20:22:03
+RMSE 0.54791 peak 2.30262 T4 1043.302 margin 24.615 stress 9.292
+V6 endpoint extrapolated -5.624494373 supplied 1.303819744 rpm
+V6 corrected maximum deltas [0 0 0 3.63797881e-11 3.63797881e-11 1.74860126e-15 4.59294824e-11 4.12825329e-12 3.64153152e-12 1.70530257e-13 9.99200722e-16 1.77635684e-14 5.57331958e-14]
+ENDPOINT COMPLETE

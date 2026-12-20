@@ -1,5 +1,9 @@
 function six_run(modes,cases,trials)
 % cases 0 nominal, 1/2 inertia, 3 lag, 4/5 LHV, 6 noise, 7/8 demand bias.
+if any(modes==1) && any(modes~=1)
+ six_run(1,cases,trials);six_run(modes(modes~=1),cases,trials);return
+end
+native=isequal(modes,1);
 out=fileparts(mfilename('fullpath'));addpath(out);
 here=pwd;cl=onCleanup(@()cd(here));cd(fullfile(out,'../TG200'));
 TurboGenerator_Dyn_setup_everything();
@@ -10,12 +14,16 @@ Simulink.fileGenControl('set','CacheFolder',cache,'createDir',true);
 m='TG200_Refined';assert(~bdIsLoaded(m));load_system(m);cleanup=onCleanup(@()close_system(m,0));
 amb=[m '/IterativeSolver and InnerLoopPlant/InnerLoopPlant/Engine/Ambient'];
 set_param(amb,'T_A_TsVec_M','[536.51 518.67 500.84 483.03 465.22 447.41 429.62 411.84 394.06 389.97 389.97 389.97 389.97 392.25 397.69]+1.8*[0 0 4 8 14 20 0 0 0 0 0 0 0 0 0]');
+if native
+ install_native(m);
+else
 set_param([m '/Simple PI controller'],'FunctionName','six_speed');
+end
 for sc=cases
 for trial=trials
  for mode=modes
   dest=fullfile(out,case_file(mode,trial,sc));
-  if exist(dest,'file'),continue,end
+  if ~native && exist(dest,'file'),continue,end
   MWS=baseM;EM=baseE;EM.actualTau=EM.fuel_tau_s;EM.noisy=sc==6;
   switch sc
    case {1,2},MWS.Shaft.N_I=baseM.Shaft.N_I*(.4*sc+.4);
@@ -35,10 +43,12 @@ for trial=trials
   if sc==7 || sc==8,ctl.estimate(:,2)=ctl.command(:,2)*(.25+.1*sc);end
   in=Simulink.SimulationInput(m);
   in=in.setVariable('MWS',MWS).setVariable('D',D).setVariable('EM',ctl).setVariable('EP',EP);
+  if native,z=block_params(ctl,false);in=in.setVariable('Z',z);end
   in=in.setModelParameter('ReturnWorkspaceOutputs','on','LimitDataPoints','off','StartTime','0','StopTime','40');
 
   fprintf('Running %d trial %d case %d at %s\n',mode,trial,sc,datestr(now,31));
-  raw=sim(in);t=raw.TG_speed.Time(:);N=raw.TG_speed.Data(:);
+  raw=sim(in);if native,assert(all(raw.nativeValid.Data(:)));end
+  t=raw.TG_speed.Time(:);N=raw.TG_speed.Data(:);
   assert(numel(t)==16001 && max(abs(t-(0:.0025:40)'))<1e-8);
   ref=interp1((0:40)',A.speed_cmd_rpm,t);err=N-ref;
   x=reshape(raw.EP_signals.Data,numel(t),[]);

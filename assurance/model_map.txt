@@ -1,48 +1,60 @@
-SYS-01|Başlangıç dengesi|823 792 793|six_speed:9|model
-SYS-02|Tırmanışta hız izleme|791 792 823|six_run:56|model
-SYS-03|Zorlama çevriminde hız izleme|791 792 823|run_stress:42|model
-SYS-04|Sekiz parametre değişimi|618 823 792|six_run:19|model
-SYS-05|Pompaj marjının alt sınırı|638 660 666|run_stress:33|model
-SYS-06|Yanma odası çıkış sıcaklığı|637 662|run_stress:30|model
-SYS-07|Valf aralığı ve debi değişim hızı|823 762 793|mpc_law:50|model
-SYS-08|İki sınırlayıcının etkinliği|823|stress_report:8|model
-SYS-09|Elektrik yükünün karşılanması|763 797 800 804|run_stress:39|model
+SYS-01|Başlangıç dengesi|N11 N12 792|build_native:17|model
+SYS-02|Tırmanışta hız izleme|791 792 N1|six_run:66|model
+SYS-03|Zorlama çevriminde hız izleme|791 792 N1|run_stress:52|model
+SYS-04|Sekiz parametre değişimi|618 N17 792|six_run:28|model
+SYS-05|Pompaj marjının alt sınırı|638 660 666|run_stress:43|model
+SYS-06|Yanma odası çıkış sıcaklığı|637 662|run_stress:40|model
+SYS-07|Valf aralığı ve debi değişim hızı|N147 N11 793|build_native:109|model
+SYS-08|İki sınırlayıcının etkinliği|N130 N131 1024|stress_report:8|model
+SYS-09|Elektrik yükünün karşılanması|763 797 800 804|run_stress:49|model
 SYS-10|Komut yetkisinin verilmesi|F|mpc_frame:29|frames
-SYS-11|Geçersiz komut ve koruma isteği|F|mpc_frame:45|frames
+SYS-11|Geçersiz komut ve koruma isteği|N191 1025 F|mpc_frame:45|frames
 SYS-12|Kilitli korumadan çıkış|F|mpc_frame:48|frames
 SYS-13|Bağımsız fiziksel koruma|X|-|-
-SYS-14|Çerçeve ve tanılama kaydı|823 740|run_stress:41|model
+SYS-14|Çerçeve ve tanılama kaydı|1024 1025 740|run_stress:51|model
 SYS-15|Valf konum uyuşmazlığı|X|-|-
-HLR-01|Durumların ilk değerleri ve izin|823 F|six_speed:9|components
+HLR-01|Durumların ilk değerleri ve izin|N11 N12 F|build_native:17|components
 HLR-02|Giriş sağlığı, sıra ve zaman|F|mpc_frame:9|frames
-HLR-03|Kalibrasyon ve çalışma aralığı|F|mpc_frame:14|frames
-HLR-04|Denge debisi ve kazanç sıralama|618 823|mpc_law:27|components
-HLR-05|Tek düzeltmeli eniyileme|823 F|mpc_law:43|frames
-HLR-06|İzin verilen yakıt aralığı|823|mpc_law:25|components
-HLR-07|Valf dinamiği ve hız sınırı|823 793|mpc_law:51|components
-HLR-08|İntegral yığılmasının önlenmesi|823|mpc_law:54|components
-HLR-09|Hesap hatasında işlemi reddetme|823 F|mpc_law:45|frames
+HLR-03|Kalibrasyon ve çalışma aralığı|N7 F|mpc_frame:14|frames
+HLR-04|Denge debisi ve kazanç sıralama|N26 N36 N42|build_native:43|components
+HLR-05|Tek düzeltmeli eniyileme|N5 N6 F|build_native:89|frames
+HLR-06|İzin verilen yakıt aralığı|N134 N135 N136|build_native:101|components
+HLR-07|Valf dinamiği ve hız sınırı|N146 N147|build_native:108|components
+HLR-08|İntegral yığılmasının önlenmesi|N157 N164|build_native:114|components
+HLR-09|Hesap hatasında işlemi reddetme|N191 N197 F|build_native:135|frames
 HLR-10|Hedef işlemcide zamanlama|X|-|-
 HLR-11|İlk arıza ve sıfırlama sırası|F|mpc_frame:45|frames
-HLR-12|Tanılama ve ihlal bayrakları|823 O|stress_report:8|components
+HLR-12|Tanılama ve ihlal bayrakları|N198 O|stress_report:8|components
 HLR-13|Bağımsız koruma girişine öncelik|F|mpc_frame:25|frames
 HLR-14|Konum hatasının süre denetimi|X|-|-
-MPC-01|On durumun ilk değerleri|823|stress_speed:9|components
-MPC-02|Anlık yükün ara değer hesabı|823|mpc_sample:3|components
-MPC-03|İkinci dereceden denge modeli|823|mpc_law:27|components
-MPC-04|Hıza göre yerel model seçimi|618 823|mpc_law:29|components
-MPC-05|Öngörü ufku ve valf gecikmesi|823|run_stress:17|components
-MPC-06|Öngörü çekirdekleri|823|mpc_law:33|components
-MPC-07|Tekilliklerde süreklilik|823|mpc_law:35|components
-MPC-08|Serbest yanıt ve duyarlılık|823|mpc_law:43|components
-MPC-09|Yakıt düzeltmesinin hesabı|823|mpc_law:46|components
-MPC-10|Tırmanıştaki sabit üst sınırlar|823 O|calibrate200:38|components
-MPC-11|Hıza bağlı üst sınırlar|823|mpc_law:19|components
-MPC-12|Tablo ve hız aralığı denetimi|823|mpc_law:14|components
-MPC-13|Uygun aralığa izdüşüm|823|mpc_law:50|components
-MPC-14|Valf debisinin türevi|823 793|mpc_law:51|components
-MPC-15|Tırmanışta geri hesaplama|823|mpc_law:59|components
-MPC-16|Zorlamada koşullu integral|823|mpc_law:57|components
+MPC-01|Yakıt ve integral başlangıç değerleri|N11 N12|build_native:17|components
+MPC-02|Anlık yükün ara değer hesabı|N16 N18 N29|build_native:25|components
+MPC-03|İkinci dereceden denge modeli|N31 N34 N36|build_native:41|components
+MPC-04|Hıza göre yerel model seçimi|N20 N41 N42|build_native:48|components
+MPC-05|Öngörü ufku ve valf gecikmesi|N49 N51 N54|build_native:53|components
+MPC-06|Öngörü çekirdekleri|N58 N59|build_native:60|components
+MPC-07|Tekilliklerde süreklilik|N77 N96|build_native:70|components
+MPC-08|Serbest yanıt ve duyarlılık|N110 N115|build_native:82|components
+MPC-09|Yakıt düzeltmesinin hesabı|N119 N120 N121|build_native:89|components
+MPC-10|Tırmanıştaki sabit üst sınırlar|N130 N131 O|calibrate200:38|components
+MPC-11|Hıza bağlı üst sınırlar|N130 N131|build_native:98|components
+MPC-12|Tablo ve hız aralığı denetimi|N128 N129 N183|build_native:96|components
+MPC-13|Uygun aralığa izdüşüm|N134 N136 N137|build_native:103|components
+MPC-14|Valf debisinin türevi|N147 N11|build_native:109|components
+MPC-15|Tırmanışta geri hesaplama|N156 N157|build_native:115|components
+MPC-16|Zorlamada koşullu integral|N160 N164|build_native:120|components
 MPC-17|Etkin sınırın belirlenmesi|O|stress_report:8|components
-MPC-18|Geçersiz aritmetik işlemler|823|mpc_law:47|components
+MPC-18|Geçersiz aritmetik işlemler|N185 N190 N191|build_native:130|components
 MPC-19|İhlal sayısı ve süresi|O|stress_report:10|components
+BLK-01|Yerel blok mimarisi|N1|build_native:7|inventory
+BLK-02|İki etkin sürekli durum|N11 N12|build_native:17|native_tests
+BLK-03|Yük ve hız ara değerleri|N17 N18 N19 N26 N36|build_native:25|native_boundaries
+BLK-04|Tekillik çevresinde geçiş|N64 N83 N96|build_native:70|native_boundaries
+BLK-05|Eğrilik ve ham istek|N119 N121|build_native:89|native_tests
+BLK-06|Yakıt aralığı ve eşitlik|N130 N131 N136|build_native:98|native_boundaries
+BLK-07|Valf hız sınırının iki yönü|N146 N147 N149|build_native:109|native_boundaries
+BLK-08|İntegralin dondurulma koşulu|N160 N164 N168|build_native:120|native_boundaries
+BLK-09|Parametre ön denetimi|N7 O|block_params:11|native_tests
+BLK-10|Geçersiz girişin reddi|N128 N183 N191|build_native:96|native_tests
+BLK-11|Komut ve türev izinleri|N194 N195 N197|build_native:143|native_tests
+BLK-12|Kapalı çevrim eşdeğerliği|824 1025 N1|install_native:11|model

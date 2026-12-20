@@ -1,12 +1,12 @@
 # TG200 MPC requirements and preliminary safety assessment
 
-**Engineering review baseline · English · revision 2**
+**Engineering review baseline · English · revision 3**
 
 The [correction assessment](changes.md) links the eleven failed requirements to their fixes. The [comparison](evidence.md) shows the change in each disposition. **Retain the research model and withhold operational acceptance.** The command receiver is tested separately from the continuous Simulink loop. Physical shutdown authority, hardware deadlines and compressor correlation remain unresolved.
 
 ## Verification summary
 
-Two fresh simulation series reproduced the climb, eight single-parameter changes and the hot cycle. All eleven prior failures passed the exercised model checks. Of 48 rows, 41 passed, three have partial evidence and four remain open. The component and logical receiver suites recorded [78 grouped component checks](components.csv) and [147 frame checks](frames.csv). The earlier [trace matrix](before/trace.csv) is retained.
+Three native simulation series reproduced the climb, eight single-parameter changes and the hot cycle. All eleven prior failures passed the exercised model checks. Of 60 rows, 53 passed, three have partial evidence and four remain open. The [native model](../controllers200/NATIVE.md) passed [41 direct checks](native_tests.csv) and [13 subsystem sweeps](native_boundaries.csv). The component and logical receiver suites recorded [78 grouped component checks](components.csv) and [147 frame checks](frames.csv). The earlier [trace matrix](before/trace.csv) is retained.
 
 Climb RMSE was 0.130 rpm. The largest variation RMSE was 2.458 rpm at 95% heating value. Hot-cycle RMSE reached 252.44 rpm with a peak absolute error of 1433.49 rpm. The nominal minimum margin was 15.495% and maximum T4 was 1343.82 K. The alternative curve fell to 2.859%, leaving physical surge protection unresolved.
 
@@ -19,6 +19,7 @@ Level | Requirements with results | Test definitions | Supporting evidence
 Control system | [15 system requirements](system.md) | [TS procedures](system-tests.md) | [Closed-loop metrics](model.csv)
 Software | [14 high-level requirements](software.md) | [TH procedures](software-tests.md) | [Combined trace matrix](trace.csv)
 MPC component | [19 detailed requirements](mpc.md) | [TM procedures](mpc-tests.md) | [Injected vectors and observations](components.csv)
+Native MPC | [12 derived requirements](block.md) | [TB procedures](block-tests.md) | [Sample comparison](native_replay.csv) and [V6 endpoint](endpoint.csv)
 Verification | [Results and findings](evidence.md) | [Execution guide](verification.md) | [Simulation transcript](runs.txt)
 System safety | [16-mode FMECA](fmeca.md) | [Five fault trees and cut sets](fta.md) | [Technical baseline](../thesis/THESIS.md)
 

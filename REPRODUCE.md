@@ -1,5 +1,7 @@
 # Reproduction and data guide
 
+Mode 1 now installs the [native Simulink controller](controllers200/NATIVE.md) in memory. Run [verification](assurance/verification.md) in fresh directories. The comparison runners regenerate mode 1 MAT files. Use revision 2 for historical S-function replay.
+
 ## Inspect the saved study
 
 The [thesis](thesis/TurboGenControl.pdf) and [second technical review](reviews/round-2.md) accompany the MATLAB sources and results. This is a TG200 control study. The refined plant is supplied as an input. Unrelated TG400 designs, other vehicle studies, earlier mechanical optimization stages, local compiler products and simulation caches are outside the archive.

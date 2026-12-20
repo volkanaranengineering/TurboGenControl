@@ -3,7 +3,7 @@ root=fileparts(fileparts(mfilename('fullpath')));
 [~,id]=fileparts(tempname);out=fullfile(root,['cache_' id]);mkdir(out);
 fprintf('New simulation directory %s\n',out);
 src=fullfile(root,'controllers200');
-for name={'*.m','setup.mat','stress_setup.mat'}
+for name={'*.m','TG200_MPC.slx','setup.mat','stress_setup.mat'}
  copyfile(fullfile(src,name{1}),out);
 end
 here=pwd;cleanup=onCleanup(@()cd(here));cd(out);

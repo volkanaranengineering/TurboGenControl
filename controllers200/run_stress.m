@@ -1,5 +1,9 @@
 function run_stress(modes)
 if nargin==0,modes=[1 3 4];end
+if any(modes==1) && any(modes~=1)
+ run_stress(1);run_stress(modes(modes~=1));return
+end
+native=isequal(modes,1);
 out=fileparts(mfilename('fullpath'));addpath(out);
 here=pwd;cl=onCleanup(@()cd(here));cd(fullfile(out,'../TG200'));
 TurboGenerator_Dyn_setup_everything();
@@ -10,9 +14,13 @@ Simulink.fileGenControl('set','CacheFolder',cache,'createDir',true);
 m='TG200_Refined';assert(~bdIsLoaded(m));load_system(m);cleanup=onCleanup(@()close_system(m,0));
 amb=[m '/IterativeSolver and InnerLoopPlant/InnerLoopPlant/Engine/Ambient'];
 set_param(amb,'T_A_TsVec_M','[536.51 518.67 500.84 483.03 465.22 447.41 429.62 411.84 394.06 389.97 389.97 389.97 389.97 392.25 397.69]+1.8*[0 0 4 8 14 20 0 0 0 0 0 0 0 0 0]');
+if native
+ install_native(m);
+else
 set_param([m '/Simple PI controller'],'FunctionName','stress_speed');
 add_block('simulink/Sinks/To Workspace',[m '/Caps'],'VariableName','caps','SaveFormat','Timeseries','MaxDataPoints','inf');
 add_line(m,'Simple PI controller/2','Caps/1');
+end
 for mode=modes
   ctl=EM;ctl.mode=mode;ctl.h=(1:10)'*.005;ctl.rho=1e6;
   ctl.decay=exp(-ctl.h/ctl.fuel_tau_s);
@@ -20,10 +28,12 @@ for mode=modes
   if mode==4,ctl=configure_six(ctl,G,X,Y,3);disp(ctl.H);end
   in=Simulink.SimulationInput(m);
   in=in.setVariable('MWS',MWS).setVariable('D',D).setVariable('EM',ctl).setVariable('EP',EP);
+  if native,z=block_params(ctl,true);in=in.setVariable('Z',z);end
   in=in.setModelParameter('ReturnWorkspaceOutputs','on','LimitDataPoints','off','StartTime','0','StopTime','15');
 
   fprintf('Mode %d\n',mode);
-  raw=sim(in);t=raw.TG_speed.Time(:);N=raw.TG_speed.Data(:);
+  raw=sim(in);if native,assert(all(raw.nativeValid.Data(:)));end
+  t=raw.TG_speed.Time(:);N=raw.TG_speed.Data(:);
   assert(numel(t)==6001 && max(abs(t-(0:.0025:15)'))<1e-8);
   ref=interp1(K(:,1),K(:,2),t);err=N-ref;
   x=reshape(raw.EP_signals.Data,numel(t),[]);

@@ -4,10 +4,10 @@ if hot
  t=min(15,max(0,time))*400;j=min(6000,floor(t)+1);
  u=(p.estimate(j)+(t-j+1)*(p.estimate(j+1)-p.estimate(j))-175)/25;
 else
- t=min(40,max(0,time));j=min(39,floor(t)+1);
+ t=min(40,max(0,time));j=min(40,floor(t)+1);
  u=(p.estimate(j,2)+(t-j+1)*(p.estimate(j+1,2)-p.estimate(j,2))-190000)/10000;
  if p.noisy
-  q=t*400;i=min(15999,floor(q)+1);
+  q=t*400;i=min(16000,floor(q)+1);
   n=n+p.noise(i)+(q-i+1)*(p.noise(i+1)-p.noise(i));
  end
 end

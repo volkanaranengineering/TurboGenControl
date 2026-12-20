@@ -1,0 +1,42 @@
+profile,stimulus,passed,valid,tolerance_ratio
+C,trim,1,1,3.89205844622496e-05
+C,accelerate,1,1,1.39180118871973e-05
+C,decelerate,1,1,1.6729451032198e-05
+C,lower schedule,1,1,3.81133550499624e-05
+C,upper schedule,1,1,6.14159583329647e-05
+C,slow valve,1,1,3.89205844622496e-05
+C,zero drift,1,1,0
+C,coincident poles,1,1,2.96630132668838e-08
+C,near zero,1,1,2.90035828362544e-07
+C,near pole,1,1,3.57008026916124e-07
+C,NaN speed,1,0,0
+C,Inf demand,1,0,0
+C,overflow,1,0,0
+C,preflight invalid lag,1,0,0
+C,preflight invalid slew,1,0,0
+C,preflight invalid fit,1,0,0
+C,preflight empty interval,1,0,0
+H,trim,1,1,2.26173791978689e-05
+H,accelerate,1,1,3.00090683365531e-05
+H,decelerate,1,1,6.68481631028431e-05
+H,lower schedule,1,1,5.50146821461623e-06
+H,upper schedule,1,1,1.45076332233113e-05
+H,slow valve,1,1,2.26173791978689e-05
+H,zero drift,1,1,0
+H,coincident poles,1,1,2.96630132668838e-08
+H,near zero,1,1,1.67283449553062e-07
+H,near pole,1,1,1.57643580758248e-08
+H,NaN speed,1,0,0
+H,Inf demand,1,0,0
+H,overflow,1,0,0
+H,below table,1,0,0
+H,above table,1,0,0
+H,first knot,1,1,5.50146821461623e-06
+H,last knot,1,1,1.45076332233113e-05
+H,preflight invalid lag,1,0,0
+H,preflight invalid slew,1,0,0
+H,preflight invalid fit,1,0,0
+H,preflight empty interval,1,0,0
+H,preflight missing row,1,0,0
+H,preflight shifted node,1,0,0
+H,preflight NaN cap,1,0,0

@@ -59,13 +59,14 @@ MPC, yük ve hız referansından ikinci dereceden bir bağıntıyla denge yakıt
 
 İstenen debi, valfin çalışma aralığı ve iki yakıt üst sınırı dikkate alınarak sınırlandırılır. Tırmanışta sabit, zorlama deneyinde ise ölçülen hıza bağlı üst sınırlar kullanılır. Valfin gecikmesi ve debi değişim hızı sınırı bu işlemden sonra uygulanır. Bu nedenle komutun sınırlar içinde kalması, gerçek debinin ve gaz yolu değişkenlerinin her an sınırlar içinde kalacağını tek başına garanti etmez.
 
-DO-178C yaklaşımıyla düzenlenen [izlenebilirlik matrisinde](assurance/trace.csv) her gereksinim için üst düzey bağlantı, uygunluk gösterim yöntemi (MoC), deney adımları, kabul ölçütü ve iki sürümün sonuçları bulunur. Kullanılan yöntemler teknik inceleme, analiz, kapalı çevrim benzetimi, birim testi, hata enjeksiyonu, zamanlama analizi ve donanım içeren çevrim testidir (HIL).
+DO-178C yaklaşımıyla düzenlenen [izlenebilirlik matrisinde](assurance/trace.csv) her gereksinim için üst düzey bağlantı, uygunluk gösterim yöntemi (MoC), deney adımları, kabul ölçütü ve önceki ve güncel sürümün sonuçları bulunur. Kullanılan yöntemler teknik inceleme, analiz, kapalı çevrim benzetimi, birim testi, hata enjeksiyonu, zamanlama analizi ve donanım içeren çevrim testidir (HIL).
 
 | Düzey | Kapsam | Gereksinim | Deney tanımları |
 |---|---|---:|---|
 | [Kontrol sistemi](assurance/system.md) | Hız izleme, yakıt, yük, sıcaklık, pompaj ve koruma | 15 | [TS](assurance/system-tests.md) |
 | [Üst düzey yazılım gereksinimleri](assurance/software.md) | Giriş geçerliliği, hesaplama, arıza yönetimi ve yeniden devreye alma | 14 | [TH](assurance/software-tests.md) |
 | [Ayrıntılı MPC gereksinimleri](assurance/mpc.md) | Öngörü denklemleri, sayısal kararlılık, yakıt seçimi ve integral yığılmasının önlenmesi | 19 | [TM](assurance/mpc-tests.md) |
+| [Simulink blok gereksinimleri](assurance/block.md) | Durumlar, ara değer hesabı, öngörü, yakıt sınırları ve arıza durumunda çıkışlar | 12 | [TB](assurance/block-tests.md) |
 
 Örneğin [SYS-03](assurance/system.md) zorlama çevriminde RMSE için 260 dev/dak, tepe hata için 1.500 dev/dak ve çevrim sonundaki mutlak hata için 1 dev/dak üst sınırı koyar. Ölçülen değerler sırasıyla 252,44, 1.433,49 ve 0,172 dev/dak’tır. Bu eşikler ilk sonuçlar görüldükten sonra sonraki sürümlerdeki başarım kaybını saptamak amacıyla belirlendi. Uçak düzeyinde onaylanmış kabul sınırları henüz belirlenmedi.
 
@@ -91,17 +92,20 @@ DO-178C yaklaşımıyla düzenlenen [izlenebilirlik matrisinde](assurance/trace.
 
 İlk sürümde geçersiz bir hız ölçümü, yakıt sınırlandırıldıktan sonra sonlu bir komuta dönüşebiliyordu. Ayrıca öngörü denklemlerinde sayısal tekillikler ve yakıt alt sınırının üst sınırı aştığı durumlarda hatalı komut üretimi görüldü. İkinci sürümde [MPC hesaplaması](controllers200/mpc_law.m) ortak bir işlevde toplandı. [Komut alıcısı](controllers200/mpc_frame.m) veri yaşını, sıra numarasını ve kalibrasyon kimliğini denetliyor. Arıza sonrası normal çalışmaya dönüş için geçerli veriler, eşzamanlama, açık bir sıfırlama komutu ve yeni bir veri çerçevesi gerekiyor.
 
-| Gereksinim sonucu | İlk sürüm | İkinci sürüm |
-|---|---:|---:|
-| Model düzeyindeki kontrolleri geçti | 27 | **41** |
-| Başarısız | 11 | **0** |
-| Kısmen doğrulandı | 3 | 3 |
-| Doğrulaması açık | 7 | 4 |
-| **Toplam** | **48** | **48** |
+Üçüncü sürümde [MPC modeli](controllers200/TG200_MPC.slx) 200 bloktan oluşuyor. [Çalıştırma betiği](controllers200/NATIVE.md), kip 1 için bu alt sistemi TG200 modeline bellekte bağlıyor. Diskteki ana model özgün biçimini koruyor. [İzlenebilirlik matrisi](assurance/model_trace.csv) her gereksinimin blok yolunu veya ayrı doğrulama kapsamını gösteriyor. [Raporun](assurance/TG200-Izlenebilirlik.pdf) son bölümünde 14 Simulink görünümü yer alıyor.
+
+| Gereksinim sonucu | İlk sürüm | İkinci sürüm | Üçüncü sürüm |
+|---|---:|---:|---:|
+| Model düzeyindeki kontrolleri geçti | 27 | 41 | **53** |
+| Başarısız | 11 | 0 | **0** |
+| Kısmen doğrulandı | 3 | 3 | 3 |
+| Doğrulaması açık | 7 | 4 | 4 |
+| **Toplam** | **48** | **48** | **60** |
 
 İlk sürümde başarısız olan 11 gereksinimin tamamı, gereksinim ifadeleri ve başarım eşikleri değiştirilmeden model kontrollerini geçti. Aynı hata birden fazla düzeyi etkileyebildiği için 11 sayısı bağımsız yazılım kusurlarının sayısını göstermez.
 
-- **Kapalı çevrim deneyleri.** Nominal tırmanış, sekiz parametre değişimi ve zorlama çevrimi iki kez çalıştırıldı. Her serideki 150.010 örneğin tamamı diğer serideki karşılığıyla bire bir eşleşti. Önceki sürüme göre hız izleme ve nominal işletme sınırı ölçütlerindeki farklar kendi birimlerinde 10⁻⁶’nın altında kaldı.
+- **Kapalı çevrim deneyleri.** Nominal tırmanış, sekiz parametre değişimi ve zorlama çevrimi üç kez çalıştırıldı. Son seride geçersiz tablo girişini önleyen anahtar da devredeydi. Her serideki 150.010 örnek [diğer iki serideki kayıtlarla](assurance/native_replay.csv) bire bir eşleşti. Önceki sürüme göre hız izleme ve nominal işletme sınırı ölçütlerindeki farklar kendi birimlerinde 10⁻⁶’nın altında kaldı.
+- **Simulink deneyleri.** [41 doğrudan kontrol](assurance/native_tests.csv) ve [13 alt sistem taraması](assurance/native_boundaries.csv) yapıldı. V6 deneyinin son örneğindeki fark, eski gürültü dizisinin son indisinden kaynaklanıyordu. [Karşılaştırma](assurance/endpoint.csv) bu indisin etkisini gösteriyor.
 - **Bileşen deneyleri.** [78 sonuç kaydı](assurance/components.csv) tekillikleri, sayısal taşmayı, kalibrasyon tablosunu, yakıt sınırlarını ve valf dinamiğini kapsıyor. Bazı kayıtlar birden fazla deney girdisini bir araya getiriyor.
 - **Hata enjeksiyonu ve komut alıcısı.** [147 kontrol](assurance/frames.csv) kapsamında eksik veya eski veri, zaman aşımı, eşzamanlı arızalar, koruma önceliği ve yeniden devreye alma sınandı. Alıcı, sürekli zamanlı Simulink çevriminden ayrı bir modelde, benzetilmiş saatle çalıştırıldı.
 
