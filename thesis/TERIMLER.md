@@ -17,7 +17,13 @@
 | Load rejection / pickup | Yük atma / yük alma | Generatörün beslediği elektriksel yükün azalması / artması |
 | Root mean square error | Kök ortalama kare hata (RMSE) | Hata karelerinin aritmetik ortalamasının karekökü |
 
+## Öğretici makalede kullanılan ayrımlar
+
+[Öğretici makalede](OGRETICI.md) kontrol, uygulanan yöntemi, denetleyici ise yakıt komutunu hesaplayan birimi ifade eder. Tezdeki “kontrolör” aynı birimi gösterir. Ölçümden elde edilen mevcut büyüklükler için kestirim, ileri bir zamana ilişkin model hesabı için öngörü sözcüğünü kullandık. Hız açığı, mil hızının referansın altında kaldığı durumdaki farkın büyüklüğüdür.
+
 ## Başvurulan Türkçe yayınlar
+
+- M. E. Çimen ve diğerleri, [APJES, 9(2), 314–323 (2021)](https://dergipark.org.tr/tr/download/article-file/1329659#page=5), öngörü ufku ve kontrol ufku ayrımını açıklar.
 
 - Sinan Muter’in [Model Öngörülü Kontrolün Farklı Nonlineer Proses Modelleri ile Sınanması](https://polen.itu.edu.tr/entities/publication/a48f8bea-32d5-4431-8e11-d40da057ff3f) başlıklı İTÜ tezi (2010), model öngörülü kontrol ve kazanç sıralama terimlerini birlikte kullanır.
 - [Gazi Üniversitesi Mühendislik Mimarlık Fakültesi Dergisi’ndeki manyetik yastıklama çalışması](https://dergipark.org.tr/tr/download/article-file/225411#page=3) bozucu giriş gözlemcisi, kestirim, ileri besleme ve gürbüzlük terimlerine örnektir.

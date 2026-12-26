@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="499.27559055118115" height="162" preserveAspectRatio="xMinYMin meet" viewBox="0 0 499 162" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>TG200 / gurbuzluk</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="499.27559055118115" height="162"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-162)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="0" y="141" style="font-family: Arial, sans-serif; font-size: 9.5px;fill: rgb(7%,18%,26%); stroke:none;" transform="translate(0,282) scale(1,-1)">İleri besleme + PI + DOB</text>
+			<rect x="119" y="139" width="19.143836075530402" height="11" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,45%,40%); fill-rule: evenodd;"/>
+			<text x="146.1438360755304" y="141" style="font-family: Arial, sans-serif; font-size: 9.5px;fill: rgb(7%,18%,26%); stroke:none;" transform="translate(0,282) scale(1,-1)">2,252</text>
+			<text x="0" y="116" style="font-family: Arial, sans-serif; font-size: 9.5px;fill: rgb(7%,18%,26%); stroke:none;" transform="translate(0,232) scale(1,-1)">Tersleme + gözlemci</text>
+			<rect x="119" y="114" width="19.414000442034933" height="11" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(18%,33%,54%); fill-rule: evenodd;"/>
+			<text x="146.41400044203493" y="116" style="font-family: Arial, sans-serif; font-size: 9.5px;fill: rgb(7%,18%,26%); stroke:none;" transform="translate(0,232) scale(1,-1)">2,284</text>
+			<text x="0" y="91" style="font-family: Arial, sans-serif; font-size: 9.5px;fill: rgb(7%,18%,26%); stroke:none;" transform="translate(0,182) scale(1,-1)">MPC</text>
+			<rect x="119" y="89" width="20.891571619406562" height="11" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(18%,33%,54%); fill-rule: evenodd;"/>
+			<text x="147.89157161940656" y="91" style="font-family: Arial, sans-serif; font-size: 9.5px;fill: rgb(7%,18%,26%); stroke:none;" transform="translate(0,182) scale(1,-1)">2,458</text>
+			<text x="0" y="66" style="font-family: Arial, sans-serif; font-size: 9.5px;fill: rgb(7%,18%,26%); stroke:none;" transform="translate(0,132) scale(1,-1)">Düzenleyicili PI</text>
+			<rect x="119" y="64" width="25.55279125802656" height="11" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(18%,33%,54%); fill-rule: evenodd;"/>
+			<text x="152.55279125802656" y="66" style="font-family: Arial, sans-serif; font-size: 9.5px;fill: rgb(7%,18%,26%); stroke:none;" transform="translate(0,132) scale(1,-1)">3,006</text>
+			<text x="0" y="41" style="font-family: Arial, sans-serif; font-size: 9.5px;fill: rgb(7%,18%,26%); stroke:none;" transform="translate(0,82) scale(1,-1)">H∞</text>
+			<rect x="119" y="39" width="30.310298007670184" height="11" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(18%,33%,54%); fill-rule: evenodd;"/>
+			<text x="157.31029800767018" y="41" style="font-family: Arial, sans-serif; font-size: 9.5px;fill: rgb(7%,18%,26%); stroke:none;" transform="translate(0,82) scale(1,-1)">3,566</text>
+			<text x="0" y="16" style="font-family: Arial, sans-serif; font-size: 9.5px;fill: rgb(7%,18%,26%); stroke:none;" transform="translate(0,32) scale(1,-1)">Uyarlamalı</text>
+			<rect x="119" y="14" width="321.4375545777823" height="11" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(18%,33%,54%); fill-rule: evenodd;"/>
+			<text x="448.4375545777823" y="16" style="font-family: Arial, sans-serif; font-size: 9.5px;fill: rgb(7%,18%,26%); stroke:none;" transform="translate(0,32) scale(1,-1)">37,816</text>
+		</g>
+	</g>
+</svg>

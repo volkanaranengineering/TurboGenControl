@@ -2,36 +2,48 @@
 
 [**İzlenebilirlik raporu (PDF)**](assurance/TG200-Izlenebilirlik.pdf) · [Gereksinimlerden Simulink bloklarına](assurance/IZLENEBILIRLIK.md) · [Türkçe tez (PDF)](thesis/TurboGenControl-TR.pdf) · [Tezin tam metni](thesis/TEZ.md) · [Terimler](thesis/TERIMLER.md) · [Gereksinimler ve doğrulama](assurance/README.md) · [English](README.en.md)
 
-200 kW gücündeki TG200’de elektrik yükü değişirken mil hızının referansı ne kadar yakından izleyebildiği ve yakıt debisi sınırlandığında hızın nasıl toparlandığı incelendi. Çalışma, altı kontrolörün karşılaştırılmasıyla başladı. Ardından model öngörülü kontrolörün (MPC) gereksinimleri tanımlandı, hata durumları incelendi ve yazılım düzeltmeleri aynı deneylerle yeniden sınandı.
+**Yük artarken mil hızını ne kadar hızlı yükseltebiliriz?** 200 kW gücündeki TG200’ün 15 saniyelik zorlama çevriminde en büyük hız açığı, çevrimin başlamasından 1,5 saniye sonra 1.433,49 dev/dak’a ulaşıyor. 175 ms sonra yakıt debisini belirleyen kısıt değişir. Pompaj marjına bağlı üst sınırın yerini sıcaklığa bağlı üst sınır alır.
 
-**Nominal tırmanışta en düşük izleme hatasını MPC verdi.** Yakıt özellikleri, eyleyici dinamiği ve ölçüm koşulları değiştiğinde sıralama kullanılan ölçüte göre değişti. Düzeltilen MPC, önceki sürümde başarısız olan 11 gereksinimin model düzeyindeki kontrollerini geçti. Gerçek kompresörün pompaj sınırı ve bağımsız koruma sisteminin tepki süresi henüz deneysel olarak doğrulanmadı.
+## Öğretici makale
 
-## 1. Altı kontrolörün karşılaştırılması
+[**TG200’de model öngörülü hız kontrolü · PDF**](thesis/TG200-Ogretici.pdf) · [Çevrim içi metin](thesis/OGRETICI.md) · [Örnek hesap](thesis/ornek.py)
 
-[30 dakikalık görev profilinden](mission30/) tek bir tipik tırmanış kesiti seçildi. Görevin 218–258. saniyeleri arasında elektrik yükü 200 kW’tan 180 kW’a düşüp yeniden 200 kW’a çıkarken hız referansı yaklaşık 42.183 dev/dak’tan 42.423 dev/dak’a yükseldi. Tüm kontrolörler aynı [TG200 modeli](TG200/) ve aynı komutlarla sınandı.
+Altı sayfalık makale milin güç dengesinden başlayarak on hız öngörüsünden tek bir yakıt komutunun nasıl elde edildiğini açıklar. [Zorlama kaydında](controllers200/stress_MPC.csv) 1,675 s anındaki değerleri kullanarak komutun hangi sınırla belirlendiğini ve valften geçen debinin neden farklı olduğunu hesaplayabilirsiniz.
 
-Her kontrolör için üç ayar denendi. Nominal sınırları sağlayan ayarlar arasından kök ortalama kare hatası (RMSE) en düşük olan seçildi. Ardından ayarlar sabit tutularak sekiz parametre değişimi ayrı ayrı uygulandı. Böylece altı nominal koşul ve 48 değişim deneyi olmak üzere **54 kapalı çevrim benzetimi** karşılaştırıldı. Seçilen altı nominal koşul, 18 ayar denemesinin de içinde yer alır.
+![TG200’de hız referansı ile mil hızının ilk üç saniyedeki değişimi](thesis/hiz.svg)
+
+Depo kökünde `python thesis/ornek.py` komutunu çalıştırın. Python 3 dışında bir kurulum gerekmez. Betik, hata kareleri toplamının **%96,53’ünün 1–2 s aralığında** oluştuğunu gösterir ve yedi ölçütü [Simulink doğrulama sonuçlarıyla](assurance/model.csv) karşılaştırır. Yeni bir benzetim çalıştırmak için [model kılavuzunu](controllers200/NATIVE.md) izleyin.
+
+### Terim seçimi
+
+[Sinan Muter’in İTÜ tezindeki](https://polen.itu.edu.tr/entities/publication/a48f8bea-32d5-4431-8e11-d40da057ff3f) **model öngörülü kontrol** ve **kazanç sıralama**, [Çimen ve diğerlerinin makalesindeki](https://dergipark.org.tr/tr/download/article-file/1329659#page=5) **öngörü ufku**, [Ertuğrul, Erkan ve Üvet’in çalışmasındaki](https://dergipark.org.tr/tr/download/article-file/225411) **bozucu giriş gözlemcisi** ve **gürbüzlük** terimlerini kullanıyoruz. Yöntemi anlatırken “kontrol”, komutu üreten birim için “denetleyici” diyoruz. Kodla eşleştirmek için model öngörülü kontrolün İngilizce kısaltmasını (MPC) koruduk.
+
+## 1. Altı denetleyicinin karşılaştırılması
+
+[30 dakikalık görev profilinden](mission30/) tek bir tipik tırmanış kesiti seçildi. Görevin 218–258. saniyeleri arasında elektrik yükü 200 kW’tan 180 kW’a düşüp yeniden 200 kW’a çıkarken hız referansı yaklaşık 42.183 dev/dak’tan 42.423 dev/dak’a yükseldi. Tüm denetleyiciler aynı [TG200 modeli](TG200/) ve aynı komutlarla sınandı.
+
+Her denetleyici için üç ayar denendi. Nominal sınırları sağlayan ayarlar arasından kök ortalama kare hatası (RMSE) en düşük olan seçildi. Ardından ayarlar sabit tutularak sekiz parametre değişimi ayrı ayrı uygulandı. Böylece altı nominal koşul ve 48 değişim deneyi olmak üzere **54 kapalı çevrim benzetimi** karşılaştırıldı. Seçilen altı nominal koşul, 18 ayar denemesinin de içinde yer alır.
 
 Hız hatası, gerçek mil hızından referans hız çıkarılarak hesaplandı. Tepe hata, bu farkın en büyük mutlak değeridir. Çizelgedeki tüm hatalar dev/dak cinsindendir. Son iki sütun, sekiz değişim deneyinde her ölçüt için elde edilen en büyük değeri gösterir.
 
-| Kontrolör | Nominal RMSE | Nominal tepe hata | En kötü RMSE | En büyük tepe hata |
+| Denetleyici | Nominal RMSE | Nominal tepe hata | En kötü RMSE | En büyük tepe hata |
 |---|---:|---:|---:|---:|
 | Hıza bağlı doğrusal MPC | **0,1299** | **0,3131** | 2,458 | 34,98 |
-| İkinci dereceden uyarlamalı kontrolör | 0,1323 | 0,5443 | 37,816 | 64,84 |
+| İkinci dereceden uyarlamalı denetleyici | 0,1323 | 0,5443 | 37,816 | 64,84 |
 | İkinci dereceden ileri besleme + PI + bozucu giriş gözlemcisi (DOB) | 0,1418 | 0,8102 | **2,252** | 35,29 |
-| Hıza bağlı H∞ kontrolörü | 0,1480 | 0,3865 | 3,566 | **31,03** |
+| Hıza bağlı H∞ denetleyicisi | 0,1480 | 0,3865 | 3,566 | **31,03** |
 | Doğrusal olmayan dinamik tersleme + genişletilmiş durum gözlemcisi (ESO) | 0,1403 | 0,7174 | 2,284 | 36,54 |
 | Referans düzenleyicili PI | 0,1333 | 0,5398 | 3,006 | 39,92 |
 
-![Altı kontrolörün tırmanışta hız izleme ve parametre değişimlerine verdiği yanıtlar](figures/tr/six_comparison.png)
+![Altı denetleyicinin tırmanışta hız izleme ve parametre değişimlerine verdiği yanıtlar](figures/tr/six_comparison.png)
 
 ### Gürbüzlük deneyleri ne gösterdi?
 
 Atalet momenti ±%20, yakıtın alt ısıl değeri ve yük kestirimi ayrı ayrı ±%5 değiştirildi. Diğer iki deneyde valf zaman sabiti 30 ms’den 60 ms’ye çıkarıldı ve hız ölçümüne etkin değeri 2 dev/dak olan gürültü eklendi.
 
 - **Tüm kayıt boyunca** en kötü RMSE’yi ileri besleme + PI + DOB en aza indirdi. En büyük anlık sapmayı sınırlamada H∞ öne çıktı.
-- **İlk iki saniye dışarıda bırakıldığında** MPC’nin sekiz deneydeki en yüksek RMSE’si 0,548 dev/dak oldu. Bu değer diğer beş kontrolörün aynı ölçüte göre elde ettiği değerlerin altında kaldı. Bu fark, başlangıçtaki bozucu etkinin sıralamayı ne kadar değiştirdiğini gösteriyor.
-- **Yavaş valfle** uyarlamalı kontrolörde salınım görüldü. İkinci ayar aynı koşulda RMSE’yi 37,816’dan 0,196 dev/dak’a düşürdü. Bu ayar diğer bütün değişimlerde yeniden sınanmadığı için ana karşılaştırmada ilk seçim korundu.
+- **İlk iki saniye dışarıda bırakıldığında** MPC’nin sekiz deneydeki en yüksek RMSE’si 0,548 dev/dak oldu. Bu değer diğer beş denetleyicinin aynı ölçüte göre elde ettiği değerlerin altında kaldı. Bu fark, başlangıçtaki bozucu etkinin sıralamayı ne kadar değiştirdiğini gösteriyor.
+- **Yavaş valfle** uyarlamalı denetleyicide salınım görüldü. İkinci ayar aynı koşulda RMSE’yi 37,816’dan 0,196 dev/dak’a düşürdü. Bu ayar diğer bütün değişimlerde yeniden sınanmadığı için ana karşılaştırmada ilk seçim korundu.
 
 [Ayar denemeleri](controllers200/six_tuning.csv) · [54 deneyin verileri](controllers200/six_cases.csv) · [Özet ölçütler](controllers200/six_summary.csv) · [Valf gecikmesi deneyi](controllers200/lag_check.csv)
 
@@ -39,23 +51,23 @@ Atalet momenti ±%20, yakıtın alt ısıl değeri ve yük kestirimi ayrı ayrı
 
 Tipik tırmanışta yakıt üst sınırları devreye girmedi. Bu nedenle MPC, PI + DOB ve H∞ için 20.000 ft irtifada, standart atmosfer sıcaklığının 20 °C üzerinde, 15 saniyelik tek bir zorlama çevrimi oluşturuldu. Hız referansı 0,5 saniyede 43.000’den 45.000 dev/dak’a çıkarıldı. Yük 150 kW’tan önce 170, ardından 200 kW’a yükseltildi ve yeniden 150 kW’a indirildi.
 
-| Kontrolör | RMSE (dev/dak) | En büyük hız açığı (dev/dak) | En büyük pozitif hata (dev/dak) | En düşük pompaj marjı | En yüksek T₄ (K) |
+| Denetleyici | RMSE (dev/dak) | En büyük hız açığı (dev/dak) | En büyük pozitif hata (dev/dak) | En düşük pompaj marjı | En yüksek T₄ (K) |
 |---|---:|---:|---:|---:|---:|
 | MPC | **252,44** | **1.433,49** | 180,87 | %15,495 | 1.343,82 |
 | İleri besleme + PI + DOB | 253,76 | 1.438,09 | 180,53 | %15,493 | 1.343,82 |
 | H∞ | 253,02 | 1.436,95 | **65,46** | %15,494 | 1.343,82 |
 
-![Hızlı ivmelenme sonrasında üç kontrolörün hız açığı ve toparlanma davranışı](figures/tr/recovery.png)
+![Hızlı ivmelenme sonrasında üç denetleyicinin hız açığı ve toparlanma davranışı](figures/tr/recovery.png)
 
-Üç kontrolör de ivmelenme sırasında benzer bir hız açığı verdi. Toparlanma sırasında H∞, referansın üzerindeki en büyük sapmayı MPC’ye göre yaklaşık %64 azalttı. MPC’de pompaj marjına bağlı yakıt sınırı toplam 0,6675 saniye, sıcaklığa bağlı sınır ise 0,7050 saniye etkin kaldı.
+Üç denetleyici de ivmelenme sırasında benzer bir hız açığı verdi. Toparlanma sırasında H∞, referansın üzerindeki en büyük sapmayı MPC’ye göre yaklaşık %64 azalttı. MPC’de pompaj marjına bağlı yakıt sınırı toplam 0,6675 saniye, sıcaklığa bağlı sınır ise 0,7050 saniye etkin kaldı.
 
-**Sınırlayıcının devreye girmesiyle işletme sınırının aşılması farklı olaylardır.** Nominal kompresör eğrisine göre üç kontrolörde de pompaj marjı %15’in altına düşmedi ve yanma odası çıkış sıcaklığı T₄, 1.350 K’yi aşmadı. Aynı MPC kaydı alternatif eğriyle değerlendirildiğinde en düşük marj %2,859 oldu ve marj 5,6375 saniye boyunca %15’in altında kaldı. Bu duyarlılık, gerçek pompaj sınırının ölçülmesi gerektiğini gösteriyor.
+**Sınırlayıcının devreye girmesiyle işletme sınırının aşılması farklı olaylardır.** Nominal kompresör eğrisine göre üç denetleyicide de pompaj marjı %15’in altına düşmedi ve yanma odası çıkış sıcaklığı T₄, 1.350 K’yi aşmadı. Aynı MPC kaydı alternatif eğriyle değerlendirildiğinde en düşük marj %2,859 oldu ve marj 5,6375 saniye boyunca %15’in altında kaldı. Bu duyarlılık, gerçek pompaj sınırının ölçülmesi gerektiğini gösteriyor.
 
 [Çevrim komutları](controllers200/stress_cycle.csv) · [Geçici rejim grafikleri](figures/tr/stress_comparison.png) · [Sınırlayıcıların etkinlik süreleri](controllers200/stress_events.csv) · [Deney sonuçları](controllers200/stress_results.csv)
 
 ## 3. MPC tasarımı ve gereksinimler
 
-MPC, yük ve hız referansından ikinci dereceden bir bağıntıyla denge yakıt debisini hesaplar. Ölçülen mil hızına göre yerel doğrusal modeli günceller. Valf dinamiğini hesaba katarak 50 ms’lik öngörü ufkunda 5 ms aralıklarla on hız tahmini yapar. Ufuk boyunca sabit tutulan yakıt düzeltmesini, izleme hatası ile düzeltme büyüklüğünü birlikte en aza indirecek biçimde seçer.
+MPC, yük ve hız referansından ikinci dereceden bir bağıntıyla denge yakıt debisini hesaplar. Ölçülen mil hızına göre yerel doğrusal modeli günceller. Valf dinamiğini hesaba katarak 50 ms’lik öngörü ufkunda 5 ms aralıklarla on hız öngörüsü yapar. Ufuk boyunca sabit tutulan yakıt düzeltmesini, izleme hatası ile düzeltme büyüklüğünü birlikte en aza indirecek biçimde seçer.
 
 İstenen debi, valfin çalışma aralığı ve iki yakıt üst sınırı dikkate alınarak sınırlandırılır. Tırmanışta sabit, zorlama deneyinde ise ölçülen hıza bağlı üst sınırlar kullanılır. Valfin gecikmesi ve debi değişim hızı sınırı bu işlemden sonra uygulanır. Bu nedenle komutun sınırlar içinde kalması, gerçek debinin ve gaz yolu değişkenlerinin her an sınırlar içinde kalacağını tek başına garanti etmez.
 
@@ -115,7 +127,7 @@ DO-178C yaklaşımıyla düzenlenen [izlenebilirlik matrisinde](assurance/trace.
 
 Gerçek kompresör haritasının ölçülmesi, sıcaklık algılayıcısı ile valf gecikmelerinin belirlenmesi ve bağımsız korumanın yük kaybı sırasında donanım üzerinde sınanması gerekir. Bu çalışma araştırma amaçlıdır. DO-178C uygunluğu, uçuşa elverişlilik veya donanım üzerinde emniyetli çalışma henüz gösterilmemiştir.
 
-[İki sürümün karşılaştırması](assurance/evidence.md) · [11 gereksinim için düzeltmeler](assurance/changes.md) · [İlk sürüm kayıtları](assurance/before/) · [Güncel benzetim verileri](assurance/model.csv)
+[İkinci ve üçüncü sürümlerin karşılaştırması](assurance/evidence.md) · [11 gereksinim için düzeltmeler](assurance/changes.md) · [İlk sürüm kayıtları](assurance/before/) · [Güncel benzetim verileri](assurance/model.csv)
 
 ## 7. Çalışmayı yineleme ve kaynaklar
 
