@@ -1,5 +1,6 @@
 """Windows, Python 3 ve ReportLab ile öğretici makaleyi diz."""
 from pathlib import Path
+from PIL import Image
 import re
 from reportlab.graphics import renderPDF, renderSVG
 from reportlab.graphics.shapes import Drawing, String, Line, Rect, PolyLine
@@ -71,6 +72,8 @@ pdf=Canvas(str(here/'TG200-Ogretici.pdf'),pagesize=A4,invariant=True)
 pdf.setTitle(title)
 pdf.setAuthor('TurboGenControl')
 def text(x,y,s,f='A',size=10,col=ink):
+    assert all(ord(c) in fm.getFont(f).face.charToGlyph for c in s),s
+    assert x+fm.stringWidth(s,f,size)<W-28,s
     pdf.setFont(f,size)
     pdf.setFillColor(col)
     pdf.drawString(x,H-y,s)
@@ -88,14 +91,15 @@ for page,body in enumerate(pages,1):
     pdf.addOutlineEntry(heading,str(page))
     box(L,26,width,2,green)
     text(L,46,'TG200    /    KONTROL SİSTEMLERİ', 'B',9,green)
-    text(409,46,'UYGULAMALI İNCELEME     /     0'+str(page),'B',8.5,grey)
+    text(409,46,'UYGULAMALI İNCELEME     /     '+str(page).zfill(2),'B',8.5,grey)
     text(L,810,'TurboGenControl    /    '+title,'A',9,grey)
-    text(516,810,f'{page}  /  6','B',9,green)
+    text(516,810,f'{page}  /  {len(pages)}','B',9,green)
     box(L,793,width,1,grid)
     y=69
     if page==1:
         text(L,87,title,'G',21)
         y=104
+    assert fm.stringWidth(heading,'G',17)<width,heading
     text(L,y+15,heading,'G',15 if page==1 else 17,green if page==1 else ink)
     y+=30
     for p in paras:
@@ -103,6 +107,19 @@ for page,body in enumerate(pages,1):
             y+=4
             text(L,y+12,p[4:],'B',12,green)
             y+=20
+            continue
+        if p.startswith('![') and p.endswith('.png)'):
+            caption,dest=re.fullmatch(r'!\[(.*?)\]\((.*?)\)',p).groups()
+            path=(here/dest).resolve()
+            with Image.open(path) as im:
+                scale=min(width/im.width, (268 if page==17 else 250)/im.height)
+                w,h=im.width*scale,im.height*scale
+            xx=L+(width-w)/2
+            pdf.drawImage(str(path),xx,H-y-h,w,h)
+            link(dest,xx,y,w,h)
+            y+=h+11
+            text(L,y,caption,'A',9,grey)
+            y+=15
             continue
         if p.startswith('!['):
             caption,stem=re.match(r'!\[(.*?)\]\((.*?)\.svg\)',p).groups()
@@ -127,8 +144,8 @@ for page,body in enumerate(pages,1):
             y+=22
             continue
         if parts:p=re.sub(r'\[([^\]]+)\]\(([^)]+)\)',r'\1',p)
-        size=9.8 if refs else 10.8 if note else 11.6
-        lead=size*1.43
+        size=9.6 if refs else 10.8 if note else (10.65 if page>=6 else 11.6)
+        lead=size*(1.35 if page>=6 else 1.43)
         pad=10 if note or eq else 0
         lines=[p] if eq else simpleSplit(p,'A',size,width-2*pad)
         assert all(fm.stringWidth(line,'A',size)<=width-2*pad+0.01 for line in lines)
@@ -139,8 +156,8 @@ for page,body in enumerate(pages,1):
         if parts:link(parts[0][1],L,y,width,h)
         for i,s in enumerate(lines):
             text(L+pad,y+size+lead*i+pad*.6,s,'A',size,green if refs else ink)
-        y+=h+(7 if page==6 else 10)
+        y+=h+(7 if page>=6 else 10)
     print(page,round(y))
-    assert y<793
+    assert y<793, (page,y)
     pdf.showPage()
 pdf.save()

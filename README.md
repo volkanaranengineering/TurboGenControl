@@ -8,7 +8,28 @@
 
 [**TG200’de model öngörülü hız kontrolü · PDF**](thesis/TG200-Ogretici.pdf) · [Çevrim içi metin](thesis/OGRETICI.md) · [Örnek hesap](thesis/ornek.py)
 
-Altı sayfalık makale milin güç dengesinden başlayarak on hız öngörüsünden tek bir yakıt komutunun nasıl elde edildiğini açıklar. [Zorlama kaydında](controllers200/stress_MPC.csv) 1,675 s anındaki değerleri kullanarak komutun hangi sınırla belirlendiğini ve valften geçen debinin neden farklı olduğunu hesaplayabilirsiniz.
+**21 sayfalık Türkçe makale** milin güç dengesinden başlayıp on hız öngörüsünden tek bir yakıt komutunun nasıl elde edildiğini gösterir. 12 Simulink ekran görüntüsü, 20 denklem grubunu ilgili bloklarla birlikte incelemenizi sağlar. PDF’de görüntüye tıklayarak özgün boyutunu açabilirsiniz.
+
+| Bölüm | İnceleme konusu | İlgili dosya |
+|---|---|---|
+| 1–5 | Mil dinamiği, 1,675 s anında etkin olan yakıt sınırı ve başarım ölçütleri | [Zorlama kaydı](controllers200/stress_MPC.csv) |
+| 6–10 | Durum denklemleri, valf gecikmesi, öngörü integralleri ve tekilliklerin giderilmesi | [Simulink modeli](controllers200/TG200_MPC.slx) |
+| 11–15 | En iyi düzeltme, yakıt sınırları, integral yığılması ve geçersiz komutun reddi | [Denklem ve blok dizini](thesis/denklem_izi.csv) |
+| 16 | 41 blokta 140 sayısal değerin denetlenmesi | [MATLAB deneyi](thesis/denklem_deneyi.m) · [Sonuçlar](thesis/denklem_deneyi.csv) |
+| 17–21 | Gereksinimlerin izlenmesi, hata enjeksiyonu, doğrulama ve geçerleme | [60 gereksinimin izlenebilirlik matrisi](assurance/model_trace.csv) |
+
+### Bir denklemi modelde izleyin
+
+Örneğin 11. bölümdeki D12 için [Optimizer görüntüsünü](assurance/model_views/Optimizer.png) açın. Correction (N120) bloğu G/Q değerini üretir. Request (N121) bu değeri denge debisi ile integral düzeltmesinin toplamından çıkarır. [Deney kaydında](thesis/denklem_deneyi.csv) N120 değeri −0,107600 lbm/s olduğu için ham komut 0,143154 lbm/s’ye yükselir. Sıcaklığa bağlı üst sınır seçilen komutu 0,048067 lbm/s’ye indirir.
+
+Bu örneği MATLAB R2018b ve Simulink ile yinelemek için temiz bir oturumda depo kökünde aşağıdaki komutları çalıştırın.
+
+~~~matlab
+addpath(fullfile(pwd,'thesis'))
+denklem_deneyi
+~~~
+
+Betik [SLX modeline](controllers200/TG200_MPC.slx) geçici ölçüm uçları ekler, sonuç CSV’sini yeniler ve modeli kaydetmeden kapatır. **140 karşılaştırmanın tamamı geçti.** Bu tek çalışma noktası deneyi, daha önce yapılan kapalı çevrim deneylerini tamamlar. MATLAB olmadan `python thesis/izle.py` ile kayıtlı karşılaştırmaları ve [57 denklem–gereksinim bağlantısını](thesis/denklem_izi.csv) denetleyebilirsiniz.
 
 ![TG200’de hız referansı ile mil hızının ilk üç saniyedeki değişimi](thesis/hiz.svg)
 
