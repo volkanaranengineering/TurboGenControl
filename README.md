@@ -70,6 +70,8 @@ Atalet momenti ±%20, yakıtın alt ısıl değeri ve yük kestirimi ayrı ayrı
 
 ## 2. Pompaj ve sıcaklık sınırlarının devreye girdiği deney
 
+[MPC, ileri besleme + PI + DOB ve H∞ denetleyicilerinin hız yanıtlarını ve aşım değerlerini karşılaştıran videoyu izleyin (MP4, 17 saniye).](videos/TG200.mp4)
+
 Tipik tırmanışta yakıt üst sınırları devreye girmedi. Bu nedenle MPC, PI + DOB ve H∞ için 20.000 ft irtifada, standart atmosfer sıcaklığının 20 °C üzerinde, 15 saniyelik tek bir zorlama çevrimi oluşturuldu. Hız referansı 0,5 saniyede 43.000’den 45.000 dev/dak’a çıkarıldı. Yük 150 kW’tan önce 170, ardından 200 kW’a yükseltildi ve yeniden 150 kW’a indirildi.
 
 | Denetleyici | RMSE (dev/dak) | En büyük hız açığı (dev/dak) | En büyük pozitif hata (dev/dak) | En düşük pompaj marjı | En yüksek T₄ (K) |
